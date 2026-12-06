@@ -21,6 +21,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 86%22%3E%3Cg fill=%22none%22 stroke=%22%23151515%22 stroke-width=%227%22 stroke-linecap=%22round%22%3E%3Cellipse cx=%2250%22 cy=%2242%22 rx=%2240%22 ry=%2237%22/%3E%3Cpath d=%22M30 38q6 6 12 0M58 38q6 6 12 0M42 54q8 7 16 0%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/poppins-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Poppins";src:url(fonts/poppins-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Poppins";src:url(fonts/poppins-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -61,7 +64,7 @@ html.gals{
   --shade:rgba(120,35,60,.42);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scrollbar-gutter:stable}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{font-family:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
@@ -247,19 +250,18 @@ footer summary::-webkit-details-marker{display:none}
 footer details p{margin-top:10px;line-height:1.55;text-wrap:pretty}
 
 /* colours that change with the brand fade instead of snapping */
-body,.pin,.hdr,.wl,footer,.gate-bg{transition:background-color .6s ease,border-color .6s ease}
-.logo,.lk,.kick,.panel h2,.panel .what,.soon,.cue,.wl h2,.wl .lead,footer{transition:color .6s ease}
+body,.pin,.hdr,.wl,footer,.gate-bg{transition:background-color .5s linear,border-color .5s linear}
+.logo,.lk,.kick,.panel h2,.panel .what,.cue,.wl h2,.wl .lead,footer{transition:color 0s linear .25s}
 
 /* ---------- The question: "guy face or gal face?" ---------- */
 .lk{display:inline-flex;align-items:center;gap:.2em;font-family:"Archivo Black","Arial Black",sans-serif;font-weight:400;letter-spacing:.01em;line-height:1;color:var(--ink);white-space:nowrap;margin:0}
 .lk svg{width:1.06em;height:.92em;flex:none}
 .lk .fc{stroke-width:6.5}
-.lk-big,.panel h1.lk{font-size:clamp(3.4rem,5vw,5rem);letter-spacing:.01em;line-height:1}
+.lk-big,.panel h1.lk{font-size:clamp(3.4rem,5vw,5rem);font-weight:400;letter-spacing:.01em;line-height:1;margin-top:0}
 html.gals .lk,html.gals .logo{color:var(--btn)}
 .lk-s{display:inline-block;transform-origin:0 70%}
 .lk-s.q{color:#A6A6A6;transform-origin:50% 80%;animation:qw 2.8s ease-in-out infinite}
 @keyframes qw{0%,60%,100%{transform:rotate(0)}68%{transform:rotate(-10deg)}78%{transform:rotate(9deg)}88%{transform:rotate(-4deg)}}
-.soon{font-size:1.05rem;font-weight:500;color:var(--muted);margin-top:14px}
 .gate{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
 html.ask .gate{display:flex}
 html.ask,html.ask body{overflow:hidden}
@@ -284,7 +286,6 @@ html:not(.js) .gate{display:none}
   :root{--fxw:1.8px}
   .panel{width:calc(100% - 40px)}
   .lk-big,.panel h1.lk{font-size:clamp(2.2rem,10.4vw,4.2rem)}
-  .soon{font-size:.98rem;margin-top:10px}
   .panel h2{font-size:clamp(1.9rem,5vw,2.6rem);letter-spacing:-.02em;margin-top:2px}
   .panel.end h2{font-size:clamp(2.15rem,5.6vw,3rem)}
   .panel .what{font-size:clamp(1.06rem,2.4vw,1.25rem);margin-top:6px;max-width:32ch}
@@ -354,7 +355,6 @@ html:not(.js) .story{height:auto}
       <div class="copy" id="copy">
         <div class="panel hero">
           <h1 class="lk lk-big" id="heroLk" tabindex="-1"><svg class="fc" viewBox="0 0 100 86" aria-hidden="true"><ellipse cx="50" cy="42" rx="40" ry="37"/><path d="M30 38q6 6 12 0M58 38q6 6 12 0M42 54q8 7 16 0"/></svg><span class="lk-w">Face<span class="lk-s bs">guys</span></span></h1>
-          <p class="soon">Coming soon.</p>
         </div>
         <article class="panel step">
           <p class="kick"><b>01</b></p>
