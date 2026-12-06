@@ -2,9 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script>/* a returning visitor (or a #guys / #gals link) goes straight in; everyone else gets asked */
-(function(d,l){d.classList.add("js");var h=l.hash.slice(1),s;try{s=localStorage.getItem("fg-brand")}catch(e){}
-var b=h=="gals"||h=="guys"?h:s=="gals"||s=="guys"?s:"";d.classList.add(b||"ask")})(document.documentElement,location)</script>
+<script>/* everyone gets asked on every visit; only a #guys / #gals link goes straight in */
+(function(d,l){d.classList.add("js");var h=l.hash.slice(1);d.classList.add(h=="gals"||h=="guys"?h:"ask")})(document.documentElement,location)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Faceguys &amp; Facegals: coming soon</title>
 <meta name="description" content="Faceguys and Facegals: a 3-step skincare routine in under 60 seconds. Coming soon to Amazon.">
@@ -783,7 +782,7 @@ function done(){
 }
 async function pick(b){
   if(busy)return; busy=true;
-  try{localStorage.setItem("fg-brand",b)}catch(_){}
+  try{localStorage.removeItem("fg-brand")}catch(_){}   // older versions remembered the pick; clear it
   if(location.hash)try{history.replaceState(history.state,"",location.pathname+location.search)}catch(_){}
   const w0=gateLk.getBoundingClientRect().width;
   applyBrand(b);                                   // colours start fading to black or pink
