@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>/* first version shown: #gals / #guys in the URL, then the domain (facegals.com / faceguys.com), then the last choice (previews) */
+(function(d,l){d.classList.add("js");var h=l.hash.slice(1),s;try{s=localStorage.getItem("fg-brand")}catch(e){}
+var b=h=="gals"||h=="guys"?h:/(^|\.)facegals\./i.test(l.hostname)?"gals":/(^|\.)faceguys\./i.test(l.hostname)?"guys":s||"guys";
+if(b=="gals")d.classList.add("gals")})(document.documentElement,location)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faceguys — 3-step skincare routine in under 60 seconds</title>
+<meta name="description" content="Faceguys and Facegals: a 3-step skincare routine in under 60 seconds. Coming soon to Amazon.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Faceguys &amp; Facegals">
+<meta property="og:title" content="Faceguys &amp; Facegals: coming soon">
+<meta property="og:description" content="A 3-step skincare routine in under 60 seconds. Remove, dry, moisturize. Get one email when it's on Amazon.">
+<meta property="og:url" content="https://faceguys.com/">
+<meta property="og:image" content="https://faceguys.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The white Faceguys box with black print and the white Facegals box with pink print, both open, each with three wipes: 01 Remove, 02 Dry, 03 Moisturize">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 86%22%3E%3Cg fill=%22none%22 stroke=%22%23151515%22 stroke-width=%227%22 stroke-linecap=%22round%22%3E%3Cellipse cx=%2250%22 cy=%2242%22 rx=%2240%22 ry=%2237%22/%3E%3Cpath d=%22M30 38q6 6 12 0M58 38q6 6 12 0M42 54q8 7 16 0%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Poppins";src:url(fonts/poppins-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Poppins";src:url(fonts/poppins-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Poppins";src:url(fonts/poppins-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Poppins";src:url(fonts/poppins-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  --ink:#151515; --ink-2:#4a4a4a; --muted:#6b6b6b; --line:rgba(21,21,21,.12); --page:#FFFFFF; --soft:#F1F0EC;
+  --accent:#86692A;            /* rich, cool dark gold, used sparingly (5.2:1 on white) */
+  --btn:#151515; --btn-ink:#fff; --btn-hover:#000;
+  /* the box: matte white paperboard outside, soft light grey inside so it keeps its depth; black print */
+  --box:#F5F4F1; --top:#FAF9F7; --side:#DEDDD8; --in-top:#E4E3DE; --in-bot:#CBCAC4; --in-end:#B8B7B1; --floor:#C5C4BE; --lidin:#EEEDE9; --tab:#D6D5D0;
+  --on-box:#151515; --band:#E8E7E3; --band-ink:#151515; --badge:#A68E5F; --stk:rgba(0,0,0,.2);
+  /* the packets: matte foil sachets */
+  /* the wipe packs: white matte foil, black print (same for Faceguys and Facegals) */
+  --pk:#F4F4F2; --seal:#F4F4F2; --ridge:rgba(255,255,255,.75); --rib-dk:rgba(0,0,0,.075); --on-pk:#141414; --pk-back:#C9C9C5;
+  --wrinkle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130' preserveAspectRatio='none'%3E%3Cfilter id='w' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.022 .011' numOctaves='1' seed='7'/%3E%3C/filter%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.022 .011' numOctaves='1' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .14 0 0 0 -.07'/%3E%3C/filter%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.022 .011' numOctaves='1' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.2 0 0 0 .1'/%3E%3C/filter%3E%3Crect width='100' height='130' filter='url(%23l)'/%3E%3Crect width='100' height='130' filter='url(%23d)'/%3E%3C/svg%3E");
+  --shade:rgba(0,0,0,.55);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 -.03'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  --field:rgba(21,21,21,.5);
+  --hdr:84px; --fx:var(--accent); --fxw:2.2px;
+}
+html.gals{
+  --ink:#2B1E22; --ink-2:#5A464C; --muted:#7E6670; --line:rgba(176,86,110,.18); --soft:#FBEDF0;
+  --accent:#B0566E; --btn:#B0566E; --btn-hover:#9A4860; --fx:#B0566E; --field:rgba(43,30,34,.5);
+  /* same white box, pink print */
+  --on-box:#D1708A; --band:#F9E6EB; --grain:linear-gradient(transparent,transparent);
+  --band-ink:#D1708A; --badge:#B48A69; --stk:rgba(110,35,55,.16); --on-pk:#D1708A;
+  --shade:rgba(120,35,60,.42);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;font:600 1.02rem/1 "Poppins",sans-serif;letter-spacing:0;text-decoration:none;
+  background:var(--btn);color:var(--btn-ink);border:0;border-radius:6px;padding:18px 30px;cursor:pointer;transition:background-color .15s}
+.btn:hover{background:var(--btn-hover)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.6;cursor:default;transform:none}
+.btn-sm{font-size:1.1rem;padding:18px 32px;border-radius:6px}
+
+/* Header (solid, no backdrop blur over the moving 3D scene) */
+.hdr{position:fixed;inset:0 0 auto;z-index:40;height:var(--hdr);display:flex;align-items:center;justify-content:center;padding:0 clamp(16px,4vw,48px);background:var(--page)}
+.logo{position:absolute;left:clamp(16px,4vw,48px);top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.35rem;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+html.gals .logo{color:var(--accent)}
+.logo svg{width:30px;height:26px}
+.logo .fc{stroke-width:7}
+
+/* ---------- Scroll story ---------- */
+.story{position:relative;height:520vh;touch-action:pan-y pinch-zoom}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--page)}
+/* words float over the stage: the intro sits above the box, step details sit under it as a caption */
+.copy{position:absolute;inset:0;z-index:3;pointer-events:none}
+.panel{position:absolute;left:0;right:0;margin:0 auto;width:min(92vw,680px);text-align:center;opacity:0;pointer-events:none}
+.panel.hero{top:calc(var(--hdr) + clamp(12px,3.4vh,44px));opacity:1;pointer-events:auto}
+.panel.step,.panel.end{bottom:clamp(16px,3.6vh,40px)}
+.kick{font-size:.95rem;font-weight:500;color:var(--muted);display:flex;gap:.6em;align-items:baseline;justify-content:center}
+.kick b{font-weight:500}
+.panel h1,.panel h2{font-weight:700;line-height:1.02;margin-top:12px;text-wrap:balance}
+.panel h1{font-size:clamp(4rem,5.5vw,5.5rem);letter-spacing:-.035em;line-height:.95;margin-top:0;hanging-punctuation:force-end}
+.panel h2{font-size:clamp(2.1rem,3.1vw,2.75rem);letter-spacing:-.03em;margin-top:4px}
+.panel.end h2{font-size:clamp(2.4rem,3.6vw,3.25rem)}
+.panel .what{font-size:clamp(1.05rem,1.4vw,1.25rem);color:var(--ink-2);margin:10px auto 0;max-width:34ch;text-wrap:pretty}
+.hero .what{font-size:clamp(1.1rem,1.6vw,1.35rem);margin-top:12px}
+.panel .how{margin:14px auto 0;padding-top:12px;border-top:1px solid var(--line);font-size:.94rem;color:var(--ink-2);max-width:58ch}
+.panel .how span{display:inline-block;margin-right:.75em;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.panel .btn{margin-top:20px}
+.stage{position:absolute;inset:0}
+.scene{position:absolute;left:50%;top:0;width:0;height:0;transform-origin:0 0}
+.cue{position:absolute;left:50%;bottom:clamp(16px,3vh,32px);transform:translateX(-50%);font-size:1.05rem;font-weight:500;letter-spacing:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:10px;z-index:3}
+.cue i{width:2px;height:48px;background:linear-gradient(var(--ink),transparent);animation:cue 1.8s ease-in-out 3;transform-origin:top}
+/* motion accents: tiny ink strokes that only show while something moves */
+.fx{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+.fx path{fill:none;stroke:var(--fx);stroke-width:var(--fxw);stroke-linecap:round}
+.fx .cm path{stroke:none;fill:var(--fx)}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* ---------- The 3D box (sizes in --u = 1% of box width) ----------
+   Planes never touch or cross (>= .3u apart) so Safari sorts them cleanly. */
+.box,.lid{transform-style:preserve-3d}
+.box{position:absolute;left:0;top:0;width:0;height:0}
+.f{position:absolute;left:0;top:0}
+.front{width:calc(var(--u)*100.3);height:calc(var(--u)*22);margin:calc(var(--u)*-11) 0 0 calc(var(--u)*-50.15);transform:translateZ(calc(var(--u)*21));
+  background:var(--grain),linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0) 40%,rgba(0,0,0,.10)),var(--box);color:var(--on-box);
+  box-shadow:inset 0 calc(var(--u)*.18) 0 rgba(255,255,255,.06),inset 0 calc(var(--u)*-.3) calc(var(--u)*.6) rgba(0,0,0,.18)}
+html.gals .front{background:var(--grain),linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0) 40%,rgba(120,35,55,.06)),var(--box);
+  box-shadow:inset 0 calc(var(--u)*.18) 0 rgba(255,255,255,.12),inset 0 calc(var(--u)*-.3) calc(var(--u)*.6) rgba(120,35,55,.08)}
+.back{width:calc(var(--u)*100.3);height:calc(var(--u)*22);margin:calc(var(--u)*-11) 0 0 calc(var(--u)*-50.15);transform:translateZ(calc(var(--u)*-21)) rotateY(180deg);background:linear-gradient(180deg,var(--in-top),var(--in-bot) 70%,var(--in-end))}
+.hinge{width:calc(var(--u)*100.6);height:calc(var(--u)*2.2);margin:0 0 0 calc(var(--u)*-50.3);transform:translate3d(0,calc(var(--u)*-11),calc(var(--u)*-21.25));background:var(--in-top)}
+.left,.right{width:calc(var(--u)*42);height:calc(var(--u)*22);margin:calc(var(--u)*-11) 0 0 calc(var(--u)*-21)}
+.left{transform:translateX(calc(var(--u)*-50)) rotateY(-90deg);background:linear-gradient(270deg,rgba(0,0,0,.3),transparent 40%),linear-gradient(180deg,var(--in-top),var(--in-bot) 70%,var(--in-end))}
+.right{transform:translateX(calc(var(--u)*50)) rotateY(90deg);background:var(--grain),var(--side);box-shadow:inset 0 calc(var(--u)*.18) 0 rgba(255,255,255,.05)}
+.dv{width:calc(var(--u)*41.2);height:calc(var(--u)*21.4);margin:calc(var(--u)*-10.7) 0 0 calc(var(--u)*-20.6);background:linear-gradient(180deg,var(--in-top),var(--in-bot) 70%,var(--in-end))}
+.dv1{transform:translateX(calc(var(--u)*-16.67)) rotateY(90deg)}
+.dv2{transform:translateX(calc(var(--u)*16.67)) rotateY(90deg)}
+.floor{width:calc(var(--u)*99.2);height:calc(var(--u)*41.2);margin:calc(var(--u)*-20.6) 0 0 calc(var(--u)*-49.6);transform:translateY(calc(var(--u)*10.6)) rotateX(90deg);background:var(--floor)}
+.under{width:calc(var(--u)*100);height:calc(var(--u)*42);margin:calc(var(--u)*-21) 0 0 calc(var(--u)*-50);transform:translateY(calc(var(--u)*11.3)) rotateX(90deg);background:var(--in-bot)}
+.contact{width:calc(var(--u)*104);height:calc(var(--u)*46);margin:calc(var(--u)*-23) 0 0 calc(var(--u)*-52);transform:translateY(calc(var(--u)*11.7)) rotateX(90deg);
+  background:radial-gradient(closest-side,var(--shade),rgba(0,0,0,.18) 70%,transparent);border-radius:calc(var(--u)*4)}
+.shadow{width:calc(var(--u)*170);height:calc(var(--u)*96);margin:calc(var(--u)*-48) 0 0 calc(var(--u)*-85);transform:translateY(calc(var(--u)*12.1)) rotateX(90deg);
+  background:radial-gradient(closest-side,rgba(0,0,0,.16),rgba(0,0,0,.05) 55%,transparent);pointer-events:none}
+html.gals .shadow{background:radial-gradient(closest-side,rgba(120,40,60,.15),rgba(120,40,60,.05) 55%,transparent)}
+/* front face print */
+.band{position:absolute;left:0;right:0;top:calc(var(--u)*1.3);height:calc(var(--u)*3.2);background:var(--band);color:var(--band-ink);
+  font-weight:600;font-size:calc(var(--u)*1.95);display:flex;align-items:center;justify-content:center;white-space:nowrap;letter-spacing:-.005em}
+.wm{position:absolute;left:0;right:0;top:calc(var(--u)*6.6);text-align:center;font-weight:700;font-size:calc(var(--u)*10.4);line-height:1.08;letter-spacing:-.02em}
+.badge{position:absolute;right:calc(var(--u)*3.2);bottom:calc(var(--u)*1.8);background:var(--badge);color:#fff;font-size:calc(var(--u)*1.85);
+  padding:calc(var(--u)*.45) calc(var(--u)*1.3);border-radius:calc(var(--u)*.5);white-space:nowrap;font-weight:400}
+/* lids, hinged at the back top edge */
+/* no gaps between lids: the outer two run to the box edge, the middle one is a hair wider and sits a hair proud, so it overlaps both seams shut or open */
+.lid{position:absolute;left:0;top:0;width:calc(var(--u)*33.5);height:calc(var(--u)*42.3);margin-left:calc(var(--u)*-16.75);transform-origin:50% 0}
+.lid.mid{width:calc(var(--u)*33.8);margin-left:calc(var(--u)*-16.9)}
+.lo,.li{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.lo{background:var(--grain),linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0) 70%),var(--top);color:var(--on-box);display:flex;flex-direction:column;align-items:center;
+  padding-top:calc(var(--u)*7);box-shadow:inset 0 calc(var(--u)*-.2) 0 rgba(255,255,255,.035)}
+.lo .n{font-weight:700;font-size:calc(var(--u)*4);line-height:1}
+.lo .fc{width:calc(var(--u)*17);margin-top:calc(var(--u)*2.2);--sf:var(--top);stroke-width:3.6}
+.lo .t{font-weight:700;font-size:calc(var(--u)*3.15);line-height:1;margin-top:calc(var(--u)*2.4);letter-spacing:.01em}
+.li{transform:rotateX(180deg);background:var(--grain),linear-gradient(180deg,rgba(255,255,255,.02),transparent 55%,rgba(0,0,0,.14)),var(--lidin);color:var(--on-box);padding:calc(var(--u)*5.2) calc(var(--u)*2.6) 0}
+.card{border:calc(var(--u)*.28) solid var(--on-box);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*2.6) calc(var(--u)*2);text-align:center;height:calc(var(--u)*25)}
+.card b{display:block;font-weight:600;font-size:calc(var(--u)*1.95);letter-spacing:.02em}
+.card p{font-size:calc(var(--u)*1.72);line-height:1.42;margin-top:calc(var(--u)*1.4);opacity:.95}
+.lip{position:absolute;left:0;right:0;top:100%;height:calc(var(--u)*.9);transform-origin:50% 0;transform:rotateX(-90deg);background:var(--side)}
+.tab{position:absolute;left:50%;top:100%;width:calc(var(--u)*4.6);height:calc(var(--u)*1.8);margin-left:calc(var(--u)*-2.3);transform-origin:50% 0;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 calc(var(--u)*.12),transparent 0 calc(var(--u)*.38)),linear-gradient(180deg,rgba(255,255,255,.04),rgba(0,0,0,.2)),var(--tab);
+  border-radius:0 0 calc(var(--u)*.9) calc(var(--u)*.9)}
+.lb{width:calc(var(--u)*99);height:calc(var(--u)*41.5);margin-left:calc(var(--u)*-49.5);transform-origin:50% 0;background:var(--lidin);opacity:0}
+/* packets: built at feature size (--pu) and scaled down in the box, so they stay crisp up close */
+.pk,.pkb,.pks{position:absolute;left:0;top:0}
+.pk,.pkb{--pu:calc(var(--u)*1.75);width:calc(var(--pu)*27);height:calc(var(--pu)*35);margin:calc(var(--pu)*-17.5) 0 0 calc(var(--pu)*-13.5)}
+.pk{background:var(--seal);color:var(--on-pk);overflow:hidden;box-shadow:inset 0 0 0 calc(var(--pu)*.14) rgba(0,0,0,.07)}
+.pkb{background:var(--pk-back)}
+/* flat matte white pack: flat sealed border, the filled middle only faintly raised, no ribs, no gloss on the pack */
+.pk .pl{position:absolute;inset:6.5% 8%;border-radius:calc(var(--pu)*.7);
+  background:var(--wrinkle) 0 0/100% 100%,
+    linear-gradient(90deg,rgba(0,0,0,.018),rgba(0,0,0,0) 14%,rgba(0,0,0,0) 86%,rgba(0,0,0,.015)),
+    linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 30%,rgba(0,0,0,.02)),var(--pk);
+  box-shadow:inset 0 0 calc(var(--pu)*1.6) rgba(0,0,0,.022)}
+/* glossy black print: a soft highlight that only shows on the ink (lighten leaves the white pack untouched) */
+.pk .gs{position:absolute;top:0;bottom:0;left:-60%;right:-60%;pointer-events:none;mix-blend-mode:lighten;opacity:.75;
+  background:linear-gradient(104deg,transparent 41%,#2e2e2e 46%,#6c6c6c 50%,#2e2e2e 54%,transparent 59%)}
+.stk1 .gs{display:none}
+/* the wipes underneath sit in shadow */
+.stk1 .pl,.stk2 .pl{background:var(--pk);box-shadow:none}
+.stk1,.stk2{--ridge:rgba(255,255,255,.25)}
+.stk1::after,.stk2::after{content:"";position:absolute;inset:0;background:var(--stk)}
+.pk .ct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:calc(var(--pu)*1)}
+.pk .n{font-weight:700;font-size:calc(var(--pu)*4.6);line-height:1}
+.pk .fc{width:calc(var(--pu)*16);margin-top:calc(var(--pu)*1.8);--sf:var(--pk);stroke-width:2.9}
+.pk .t{font-weight:600;font-size:calc(var(--pu)*2.4);line-height:1;margin-top:calc(var(--pu)*2.1);letter-spacing:.03em}
+.pks{width:calc(var(--u)*36);height:calc(var(--u)*26);margin:calc(var(--u)*-13) 0 0 calc(var(--u)*-18);background:radial-gradient(closest-side,var(--shade),rgba(0,0,0,.12) 62%,transparent);opacity:0}
+/* face icon */
+.fc{display:block;fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.fc .hd{fill:none}
+
+/* ---------- Waitlist ---------- */
+.wl{padding:clamp(72px,9vw,112px) 24px;text-align:center;background:var(--page);scroll-margin-top:var(--hdr);min-height:calc(100vh - var(--hdr) - 110px);min-height:calc(100svh - var(--hdr) - 110px);display:flex;flex-direction:column;justify-content:center}
+.wl-in{width:100%;max-width:620px;margin:0 auto}
+.wl-in.in{animation:wlIn .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes wlIn{from{opacity:0;transform:translateY(16px)}}
+.wl h2{font-size:clamp(1.9rem,3.1vw,2.75rem);font-weight:700;letter-spacing:-.03em;line-height:1.08;outline:none;text-wrap:balance;max-width:18ch;margin:0 auto}
+.wl .lead{font-size:1.1rem;color:var(--ink-2);margin:18px auto 0;max-width:34ch;text-wrap:pretty}
+.wl form{display:flex;gap:10px;margin:30px auto 0;max-width:500px}
+.wl input{flex:1;min-width:0;font:inherit;font-size:1rem;height:52px;padding:0 16px;border:1px solid var(--field);border-radius:6px;background:#fff;color:var(--ink)}
+.wl .btn{height:52px;padding:0 26px}
+.wl input:focus{outline:3px solid var(--accent);outline-offset:2px;border-color:var(--ink)}
+.wl input[aria-invalid="true"]{border-color:#B3261E}
+.wl .fine{font-size:.82rem;color:var(--muted);margin-top:14px}
+.wl .ok{min-height:1.5em;margin-top:10px;font-weight:600}
+@media(max-width:560px){.wl form{flex-direction:column}.wl input{flex:none;width:100%}.wl .btn{width:100%}}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line);padding:28px clamp(16px,4vw,48px) 40px;font-size:.88rem;color:var(--muted)}
+.f-in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:baseline;justify-content:space-between;max-width:1240px;margin:0 auto}
+.f-links{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+footer details{max-width:560px}
+footer summary{cursor:pointer;list-style:none;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+footer summary::-webkit-details-marker{display:none}
+footer details p{margin-top:10px;line-height:1.55;text-wrap:pretty}
+
+/* ---------- The other version, tucked at the side: tap it, swipe sideways, or use ← → ---------- */
+.peek{position:fixed;z-index:30;top:calc(var(--hdr) + (100vh - var(--hdr))/2);top:calc(var(--hdr) + (100svh - var(--hdr))/2);margin-top:-70px;height:140px;width:40px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:0;border:0;background:none;cursor:pointer;
+  color:#B0566E;opacity:.85;-webkit-tap-highlight-color:transparent;transition:opacity .2s}
+html.gals .peek{color:#151515}
+.peek[data-side=r]{right:0}
+.peek[data-side=l]{left:0}
+.peek:hover{opacity:1}
+.peek:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;border-radius:8px}
+.peek .pn{writing-mode:vertical-rl;font:600 .8rem/1 "Poppins",sans-serif;letter-spacing:.06em;white-space:nowrap}
+.peek[data-side=l] .pn{transform:rotate(180deg)}
+/* a small chevron pointing in: the other box is just off screen */
+.peek i{width:8px;height:8px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg);margin-left:4px;animation:peekR 1.8s ease-in-out .8s 3}
+.peek[data-side=l] i{transform:rotate(-135deg);margin:0 4px 0 0;animation-name:peekL}
+@keyframes peekR{40%{translate:-5px 0}}
+@keyframes peekL{40%{translate:5px 0}}
+@media (prefers-reduced-motion:reduce){.peek i{animation:none}}
+/* colours that change with the brand fade instead of snapping */
+.logo,.kick b,.panel h1,.panel h2,.panel .what{transition:color .3s}
+
+/* ---------- Phones / tall screens: words on top, box underneath ---------- */
+@media (max-width:860px),(max-aspect-ratio:1/1){
+  :root{--hdr:70px}
+  .btn-sm{font-size:.95rem;padding:14px 18px}
+  :root{--fxw:1.8px}
+  .panel{width:calc(100% - 40px)}
+  .panel h1{font-size:clamp(2.75rem,12vw,4.75rem)}
+  .panel h2{font-size:clamp(1.9rem,5vw,2.6rem);letter-spacing:-.02em;margin-top:2px}
+  .panel.end h2{font-size:clamp(2.15rem,5.6vw,3rem)}
+  .panel .what{font-size:clamp(1.06rem,2.4vw,1.25rem);margin-top:6px;max-width:32ch}
+  .kick{font-size:clamp(.88rem,1.9vw,1rem)}
+  .hero .what{font-size:1.06rem;margin-top:8px}
+  .panel .how{margin-top:10px;padding-top:9px;font-size:.84rem;line-height:1.45;max-width:46ch}
+  .panel .btn{margin-top:14px}
+  .cue{font-size:.95rem;gap:8px}.cue i{height:40px}
+  .logo{font-size:1.2rem}
+}
+/* phones: just the button, centred */
+@media (max-width:600px){
+  .hdr .logo{display:none}
+  .hdr .btn{white-space:nowrap}
+  .peek{width:30px}
+}
+@media (max-width:860px) and (max-height:600px),(max-aspect-ratio:1/1) and (max-height:600px){
+  .panel h1{font-size:2.4rem}.panel h2{font-size:1.65rem}.panel .what{font-size:.95rem}.panel .how{font-size:.78rem;margin-top:7px;padding-top:7px}
+}
+
+/* phones held sideways: the caption sits beside the box */
+.side .panel.step,.side .panel.end{left:auto;right:5vw;margin:0;width:34vw;text-align:left}
+.side .kick{justify-content:flex-start}
+.side .panel .what{margin-left:0}
+
+/* ---------- No motion: everything laid out, box shown open under the intro ---------- */
+.static .story{height:auto}
+.static .pin{position:relative;height:auto;display:flex;flex-direction:column;padding-bottom:40px}
+.static .copy{display:contents}
+.static .panel{position:static;opacity:1!important;transform:none!important;pointer-events:auto;max-width:760px;width:100%;margin:0 auto 40px;padding:0 24px}
+.static .fx{display:none}
+.static .pin{padding-top:var(--hdr)}
+.static .hero{order:1;margin-top:32px}
+.static .wl{min-height:0}
+.static .stage{position:relative;order:2;height:min(60vh,520px);margin-bottom:24px}
+@media (max-width:860px){.static .stage{height:min(48vh,380px)}}
+.static .step{order:3}
+.static .end{order:4}
+.static .end .btn,.static .cue{display:none}
+html:not(.js) .story{height:auto}
+</style>
+</head>
+<body>
+<a class="skip" href="#waitlist">Skip to the waitlist</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <mask id="fm-l" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="130"><rect x="-20" y="-20" width="140" height="130" fill="#fff"/><ellipse cx="20" cy="64" rx="13.5" ry="18" transform="rotate(32 20 64)" fill="#000"/></mask>
+  <mask id="fm-r" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="130"><rect x="-20" y="-20" width="140" height="130" fill="#fff"/><ellipse cx="80" cy="64" rx="13.5" ry="18" transform="rotate(-32 80 64)" fill="#000"/></mask>
+  <mask id="fm-lr" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="130"><rect x="-20" y="-20" width="140" height="130" fill="#fff"/><ellipse cx="20" cy="64" rx="13.5" ry="18" transform="rotate(32 20 64)" fill="#000"/><ellipse cx="80" cy="64" rx="13.5" ry="18" transform="rotate(-32 80 64)" fill="#000"/></mask>
+</defs></svg>
+<header class="hdr">
+  <a class="logo" href="#top" aria-label="Faceguys, back to top"><svg class="fc" viewBox="0 0 100 86" aria-hidden="true"><ellipse cx="50" cy="42" rx="40" ry="37"/><path d="M30 38q6 6 12 0M58 38q6 6 12 0M42 54q8 7 16 0"/></svg><span class="bn">Faceguys</span></a>
+  <a class="btn btn-sm" href="#waitlist">Join the waitlist</a>
+</header>
+<button class="peek" id="peek" type="button" data-side="r" aria-label="Switch to Facegals"><i aria-hidden="true"></i><span class="pn">Facegals</span></button>
+<p class="sr-only" id="bswLive" role="status" aria-live="polite"></p>
+
+<main id="top">
+  <section class="story" id="story" aria-label="What's in the box">
+    <div class="pin" id="pin">
+      <div class="copy" id="copy">
+        <div class="panel hero">
+          <h1><span class="sr-only"><span class="bn">Faceguys</span>: </span>Coming soon.</h1>
+        </div>
+        <article class="panel step">
+          <p class="kick"><b>Wipe 1</b></p>
+          <h2>Remove</h2>
+          <p class="what">Clears away the oil, sweat and buildup from your day.</p>
+        </article>
+        <article class="panel step">
+          <p class="kick"><b>Wipe 2</b></p>
+          <h2>Dry</h2>
+          <p class="what">Leaves skin clean, dry and ready for hydration.</p>
+        </article>
+        <article class="panel step">
+          <p class="kick"><b>Wipe 3</b></p>
+          <h2>Moisturize</h2>
+          <p class="what">Hydrates and leaves skin feeling soft.</p>
+        </article>
+        <div class="panel end">
+          <h2>Done in under a minute.</h2>
+          <a class="btn" href="#waitlist">Join the waitlist</a>
+        </div>
+      </div>
+      <div class="stage" id="stage" aria-hidden="true">
+        <div class="scene" id="scene"><div class="box" id="box"></div></div>
+      </div>
+      <svg class="fx" id="fx" aria-hidden="true"></svg>
+      <div class="cue" id="cue" aria-hidden="true">Scroll to open<i></i></div>
+    </div>
+  </section>
+
+  <section class="wl" id="waitlist" aria-labelledby="wl-title">
+    <div class="wl-in">
+      <h2 id="wl-title" tabindex="-1">Get one email when it's on Amazon.</h2>
+      <form id="wlForm" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="company" novalidate>
+        <input type="hidden" name="form-name" value="waitlist"><input type="hidden" name="brand" value="Faceguys">
+        <p hidden><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+        <label class="sr-only" for="wlEmail">Email address</label>
+        <input id="wlEmail" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="Email address" aria-describedby="wlMsg">
+        <button class="btn" type="submit">Notify me</button>
+      </form>
+      <p class="ok" id="wlMsg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="f-in">
+    <span>© <span id="yr">2026</span> <span class="bn">Faceguys</span></span>
+    <div class="f-links">
+      <a class="mail" href="mailto:hello@faceguys.com">hello@faceguys.com</a>
+      <!-- DRAFT privacy text: have this reviewed before launch (add business name, postal address and effective date). -->
+      <details><summary>Privacy</summary><p>We only collect the email you give us to join the waitlist, and use it to tell you when we launch. Our email provider processes it on our behalf. We never sell it. You can unsubscribe or ask us to delete it at any time. Purchases happen on Amazon and are covered by Amazon's privacy notice. This site uses no tracking cookies or analytics.</p></details>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+{
+/* =====================================================================
+   WAITLIST: on the live site (faceguys.com / facegals.com / *.netlify.app)
+   signups go to Netlify Forms (Netlify: Forms > enable form detection, then
+   redeploy; signups show under the "waitlist" form, with the brand).
+   Anywhere else the form saves nothing unless WAITLIST_URL is set.
+   ===================================================================== */
+const WAITLIST_URL = "";
+const LIVE = /(^|\.)(face(guys|gals)\.com|netlify\.app)$/i.test(location.hostname);
+
+const STEPS=[
+  {n:"01",t:"REMOVE",h:"l",how:"Pass the wipe gently across your whole face in a light sweeping pattern to remove daily buildup."},
+  {n:"02",t:"DRY",h:"lr",how:"Softly pat and sweep across all areas to leave skin clean, dry, and ready for hydration."},
+  {n:"03",t:"MOISTURIZE",h:"r",how:"Apply in upward circular strokes across your entire face to deeply hydrate and shield skin."}
+];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const face=h=>`<svg class="fc" viewBox="0 0 100 86" aria-hidden="true"><ellipse cx="50" cy="40" rx="34" ry="31" mask="url(#fm-${h})"/><path d="M33 36q5.5 5.5 11 0M56 36q5.5 5.5 11 0M43 50q7 6 14 0"/>${h.includes("l")?'<ellipse class="hd" cx="20" cy="64" rx="10.5" ry="15" transform="rotate(32 20 64)"/>':""}${h.includes("r")?'<ellipse class="hd" cx="80" cy="64" rx="10.5" ry="15" transform="rotate(-32 80 64)"/>':""}</svg>`;
+
+/* serrated left/right seal edges, straight top and bottom (like the real sachet) */
+function crimp(){ /* straight-cut edges + a small tear notch on each side, like the real pack */
+  const y=20,h=1,d=2.2;
+  return `polygon(0% 0%,100% 0%,100% ${y-h}%,${100-d}% ${y}%,100% ${y+h}%,100% 100%,0% 100%,0% ${y+h}%,${d}% ${y}%,0% ${y-h}%)`;
+}
+const packet=s=>`<div class="pk"><i class="pl"></i><div class="ct"><span class="n">${s.n}</span>${face(s.h)}<span class="t">${s.t}</span></div><i class="gs"></i></div>`;
+
+/* ---------- build the box (front face first: keeps Chrome from slicing it) ---------- */
+const box=$("#box");
+box.innerHTML=`
+  <div class="f front"><div class="band">3 step skincare routine in under 60 seconds</div><div class="wm bn">Faceguys</div><div class="badge">30 wipes / 10 routines</div></div>
+  <div class="f shadow"></div><div class="f contact"></div><div class="f under"></div>
+  <div class="f floor"></div>
+  <div class="f hinge"></div><div class="f back"></div><div class="f left"></div><div class="f right"></div>
+  <div class="f dv dv1"></div><div class="f dv dv2"></div>
+  <div class="f lb"></div>
+  ${STEPS.map(s=>`<i class="pks"></i>`).join("")}
+  ${STEPS.map(s=>`<div class="pk stk2"><i class="pl"></i></div>${packet(s).replace('class="pk"','class="pk stk1"')}<i class="pkb"></i>${packet(s)}`).join("")}
+  ${STEPS.map((s,n)=>`<div class="lid${n===1?" mid":""}"><div class="lo"><span class="n">${s.n}</span>${face(s.h)}<span class="t">${s.t}</span></div><div class="li"><div class="card"><b>${s.n}&nbsp; ${s.t}</b><p>${s.how}</p></div></div><i class="lip"></i><i class="tab"></i></div>`).join("")}`;
+const lids=[...box.querySelectorAll(".lid")], tabs=[...box.querySelectorAll(".tab")], lb=box.querySelector(".lb");
+const pks=[...box.querySelectorAll(".pk:not(.stk1):not(.stk2)")], gloss=pks.map(k=>k.querySelector(".gs")), pkb=[...box.querySelectorAll(".pkb")], pkShadow=[...box.querySelectorAll(".pks")];
+const stk1=[...box.querySelectorAll(".stk1")], stk2=[...box.querySelectorAll(".stk2")], stkPrint=stk1.map(k=>k.querySelector(".ct"));
+const CRIMP=crimp(); [...box.querySelectorAll(".pk,.pkb")].forEach(p=>{p.style.clipPath=CRIMP;p.style.webkitClipPath=CRIMP});
+
+/* ---------- brand (faceguys / facegals) ---------- */
+const BR={guys:{name:"Faceguys",mail:"hello@faceguys.com"},gals:{name:"Facegals",mail:"hello@facegals.com"}};
+let BRAND=document.documentElement.classList.contains("gals")?"gals":"guys";
+function setPeek(b){   // the side tab names the other version, on the side it slides in from
+  const o=b==="gals"?"guys":"gals", pk=$("#peek");
+  pk.querySelector(".pn").textContent=BR[o].name; pk.dataset.side=o==="gals"?"r":"l"; pk.setAttribute("aria-label","Switch to "+BR[o].name);
+}
+function applyBrand(b){
+  BRAND=b; document.documentElement.classList.toggle("gals",b==="gals");
+  $$(".bn").forEach(e=>e.textContent=BR[b].name);
+  $$(".mail").forEach(a=>{a.href="mailto:"+BR[b].mail;a.textContent=BR[b].mail});
+  $(".logo").setAttribute("aria-label",BR[b].name+", back to top");
+  document.title=BR[b].name+" — 3-step skincare routine in under 60 seconds";
+  setPeek(b);
+}
+window.applyBrand=applyBrand;
+applyBrand(BRAND);
+$("#yr").textContent=new Date().getFullYear();
+
+/* ---------- scroll animation ---------- */
+const story=$("#story"),pin=$("#pin"),stage=$("#stage"),scene=$("#scene"),cue=$("#cue"),copy=$("#copy");
+const panels=[...document.querySelectorAll(".panel")]; // hero, 3 steps, end
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const seg=(p,a,b)=>clamp((p-a)/(b-a));
+const io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, eo=t=>1-Math.pow(1-t,3), ss=t=>t*t*(3-2*t);
+const mix=(A,B,t)=>A.map((v,i)=>lerp(v,B[i],t));
+const D=Math.PI/180, PERSP=270, PK=1.75;   // PK: packets are built 1.75x and scaled down
+let u=5, mobile=false, heroY=0, featY=-60, featS=1.5, oY=0, sH=.8, dyH=0, W0=0;
+const SC={s:1,dy:0,dx:0}; let dxH=0, endShift=0; let CAM={yaw:0,tilt:0,y:0};
+
+/* uniform Catmull-Rom through poses, so packets glide through waypoints without stopping */
+function spline(P,t){
+  const n=P.length-1, x=Math.min(n-1e-6,Math.max(0,t)*n), i=Math.floor(x), f=x-i;
+  const a=P[Math.max(0,i-1)], b=P[i], c=P[i+1], d=P[Math.min(n,i+2)];
+  return b.map((_,k)=>.5*(2*b[k]+(-a[k]+c[k])*f+(2*a[k]-5*b[k]+4*c[k]-d[k])*f*f+(-a[k]+3*b[k]-3*c[k]+d[k])*f*f*f));
+}
+/* poses: [x, y, z, rotateX, rotateY, rotateZ, scale] in box units */
+const CX=[-33.33,0,33.33];
+const INSIDE=i=>[CX[i],-1.4,-2,58,0,0,1];          // top of the stack, leaning back
+const PEEK=i=>[CX[i],-8.5,-2,58,0,0,1];            // slides straight up out of the stack first
+const LIFT=i=>[CX[i],-36,3,10,0,0,1.06];           // clear of the rim
+const PARK=i=>[CX[i],-17,-6,22,0,0,1];             // popped up in its slot
+/* featured pack: centred on screen and square to the camera, so the print never looks stretched */
+const FEAT=(i,k)=>[-28*Math.tan(CAM.yaw*D),featY,28,-CAM.tilt-2,-CAM.yaw+lerp(3,-3,k),lerp(-1,1,k),featS];
+const STACK=(i,d)=>[CX[i],-1.4+.848*d,-2-.53*d,58,0,0,1];  // the wipes underneath
+
+/* timeline (0 → 1 across the pinned section) */
+/* packets overlap: the next one starts rising as the previous one starts heading back in */
+const OPEN=[0,.14], P0=.145, PL=.20, END=.83;
+function packetPose(i,p){
+  const s=P0+i*PL+.01;
+  const r=seg(p,s,s+.085), h=seg(p,s+.085,s+.195), k=seg(p,s+.195,s+.255);
+  if(r<1) return spline([INSIDE(i),PEEK(i),LIFT(i),FEAT(i,0)],ss(r));
+  if(h<1) return FEAT(i,ss(h));
+  const P=spline([FEAT(i,1),LIFT(i),PARK(i)],ss(k));
+  P[1]+=.9*Math.sin(Math.PI*seg(k,.8,1));           // tiny settle as it drops into the slot
+  return P;
+}
+const T=(P,extra="")=>`translate3d(${(P[0]*u).toFixed(2)}px,${(P[1]*u).toFixed(2)}px,${(P[2]*u).toFixed(2)}px) rotateY(${P[4].toFixed(2)}deg) rotateX(${P[3].toFixed(2)}deg) rotateZ(${P[5].toFixed(2)}deg) scale(${(P[6]/PK).toFixed(4)})${extra}`;
+function camera(p){
+  const o=eo(seg(p,OPEN[0],OPEN[1])), m=seg(p,P0,END), e=io(seg(p,END,1));
+  const yawMid=mobile?lerp(-6,-2,m):lerp(-10,-4,m);
+  return {
+    yaw: p<OPEN[1]?lerp(mobile?-20:-28,mobile?-6:-10,o):lerp(yawMid,mobile?-12:-17,e),
+    tilt:lerp(-24,-33,o)+lerp(0,4,e),
+    y:lerp(heroY,mobile?10:13,o)
+  };
+}
+function showPanel(el,a){
+  el.style.opacity=a.toFixed(3);
+  el.style.transform=a<1?`translate3d(0,${((1-a)*16).toFixed(1)}px,0)`:"";
+  const on=a>.5; el.style.pointerEvents=on?"auto":"none";
+  el.querySelectorAll("a").forEach(x=>x.tabIndex=on?0:-1);
+}
+let idle=0, idleAmp=0, idleT0=0, idleDone=false;
+function render(p){
+  const c=camera(p);
+  // intro: a smaller box under the words; it grows into the middle as the words leave
+  const g=io(seg(p,.03,.15)); SC.s=lerp(sH,1,g); SC.dy=lerp(dyH,0,g)+endShift*io(seg(p,END-.01,END+.05)); SC.dx=lerp(dxH,0,g);
+  scene.style.transform=`translate3d(${SC.dx.toFixed(2)}px,${SC.dy.toFixed(2)}px,0) scale(${SC.s.toFixed(4)})`;
+  CAM=c;
+  const sway=idle?Math.sin(idle/1500)*1.6*idleAmp:0, bob=idle?Math.sin(idle/1150)*.6*idleAmp:0;
+  box.style.transform=`translate3d(0,${((c.y+bob)*u).toFixed(2)}px,0) rotateX(${c.tilt.toFixed(2)}deg) rotateY(${(c.yaw+sway).toFixed(2)}deg)`;
+  let minOpen=1;
+  lids.forEach((l,i)=>{
+    const a=io(seg(p,.012+.03*i,.095+.03*i)); minOpen=Math.min(minOpen,a);
+    const lx=[-33.25,0,33.25][i], up=i===1?.3:0;
+    l.style.transform=`translate3d(${(lx*u).toFixed(2)}px,${((-11-up)*u).toFixed(2)}px,${((-21+up)*u).toFixed(2)}px) rotateX(${lerp(90,186,a).toFixed(2)}deg)`;
+    tabs[i].style.transform=`translateY(${(.35*u).toFixed(2)}px) rotateX(${lerp(-90,0,a).toFixed(1)}deg)`;
+  });
+  lb.style.opacity=minOpen>.97?1:0;
+  pks.forEach((k,i)=>{
+    const P=packetPose(i,p), s0=P0+i*PL+.01;
+    k.style.transform=T(P);
+    gloss[i].style.transform=`translateX(${(-14+P[4]*2.2-(P[3]-30)*.25).toFixed(1)}%)`;
+    stkPrint[i].style.opacity=(seg(p,s0+.01,s0+.03)*(1-seg(p,s0+.235,s0+.255))).toFixed(3);
+    pkb[i].style.transform=T(P,` translateZ(${(-.45*u*PK).toFixed(2)}px)`);
+    // soft shadow cast on the open lids behind a lifted packet
+    const lift=clamp((P[2]-3)/25), sy=clamp(P[1]+33,-33,-20), sz=-21-(-11-sy)*.105+.7;
+    const sh=pkShadow[i]; sh.style.opacity=(lift*.85).toFixed(3);
+    sh.style.transform=`translate3d(${((P[0]*.7+7*lift)*u).toFixed(2)}px,${(sy*u).toFixed(2)}px,${(sz*u).toFixed(2)}px) rotateX(6deg) scale(${(.8+.35*lift).toFixed(3)})`;
+  });
+  // words: each step stays up until the next packet starts to lift
+  showPanel(panels[0],1-eo(seg(p,.025,.075)));
+  STEPS.forEach((s,i)=>{
+    const st=P0+i*PL+.01, nx=i<2?P0+(i+1)*PL:END;
+    showPanel(panels[i+1],eo(seg(p,st,st+.03))*(1-seg(p,nx-.012,nx+.003)));
+  });
+  showPanel(panels[4],eo(seg(p,END+.008,END+.04)));
+  cue.style.opacity=(1-seg(p,0,.03)).toFixed(3);
+  if(!RM)accents(p);
+}
+function placeStatic(){
+  stk1.forEach((k,i)=>k.style.transform=T(STACK(i,1.3)));
+  stk2.forEach((k,i)=>k.style.transform=T(STACK(i,2.6)));
+  lb.style.transform=`translate3d(0,${(-11*u).toFixed(2)}px,${(-21.5*u).toFixed(2)}px) rotateX(186deg)`;
+}
+
+/* project a box-space point to screen offset (in u) from the scene origin */
+function proj([x,y,z],v){
+  const cy=Math.cos(v.yaw*D),sy=Math.sin(v.yaw*D),cx=Math.cos(v.tilt*D),sx=Math.sin(v.tilt*D);
+  const x1=x*cy+z*sy, z1=-x*sy+z*cy, y2=y*cx-z1*sx+v.y, z2=y*sx+z1*cx, k=PERSP/(PERSP-z2);
+  return [x1*k,y2*k];
+}
+function layout(){
+  mobile=matchMedia("(max-width:860px),(max-aspect-ratio:1/1)").matches;
+  // phones on their side: too short for box + caption stacked, so the caption moves beside the box
+  const side=!RM&&innerWidth>innerHeight*1.3&&innerHeight<560;
+  document.documentElement.classList.toggle("side",side);
+  const sr=stage.getBoundingClientRect(), W=sr.width, H=sr.height, sx=side?W*.32:W/2; W0=2*sx;
+  scene.style.left=sx.toFixed(1)+"px";
+  const hdr=RM?0:(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hdr"))||64);
+  // main stage: between the header and the caption under the box
+  const capH=RM||side?0:Math.max(...panels.slice(1,4).map(el=>el.offsetHeight)), endH=RM||side?0:panels[4].offsetHeight;
+  const capB=RM||side?0:(mobile?16:28);   // breathing room under the caption (fixed: the panels get an explicit top after the first pass)
+  const top0=hdr+(RM?8:mobile?10:16), bot0=RM?H-8:H-capB-capH-(mobile?12:22);
+  const stH=bot0-top0, stW=side?W*.62:mobile&&W<600?W-36:W;   // phones: leave the edges free for the side tab
+  const uW=mobile?Math.min(stW*.0084,6):Math.min(stW*.0068,6.6);
+  // the open box, the lifted packet and the angled end shot must all fit
+  const lidTop=[[-50,-56.7,-25.8],[50,-56.7,-25.8]], base=[[-50,11,21],[50,11,21],[-50,11,-21],[50,11,-21]];
+  const vMid={yaw:mobile?-4:-7,tilt:-33,y:mobile?10:13}, vEnd={yaw:mobile?-12:-17,tilt:-29,y:mobile?10:13};
+  const ext=()=>{let x=0,y0=1e9,y1=-1e9;
+    const add=(q,v)=>{const [px,py]=proj(q,v);x=Math.max(x,Math.abs(px));y0=Math.min(y0,py);y1=Math.max(y1,py)};
+    [...lidTop,...base].forEach(q=>{add(q,vMid);add(q,vEnd)});
+    return {x,y0,y1}};
+  featS=mobile?1.55:1.5;
+  const e=ext();
+  /* Compose around the featured pack: it sits dead centre of the screen (both ways), the open box sits
+     just under it with its front rim near the pack's lower edge, and the caption goes under the box. */
+  const packH=35*featS*1.18;                                 // on-screen pack height, in box units
+  const rim=proj([0,-11,21],vMid)[1], cU=rim-.15*packH;      // pack centre, in box units
+  const T=RM?(top0+bot0)/2:(hdr+H)/2, gap=mobile?14:22;
+  u=Math.min(uW,(stW/2-12)/e.x);
+  if(!RM){
+    u=Math.min(u,(H-gap-capH-capB-T)/(e.y1-cU),(T-hdr-8)/(cU-e.y0),(T-hdr-8)/(packH/2));
+    oY=T-cU*u;
+  }else{
+    u=Math.min(u,stH/(e.y1-e.y0))*.9; oY=top0+(stH-(e.y1-e.y0)*u)/2-e.y0*u;
+  }
+  // which box-space height puts the pack's centre exactly there
+  featY=-50;
+  if(!RM){
+    const xc=-28*Math.tan(vMid.yaw*D), cy=fy=>proj([xc,fy,28],vMid)[1], a=-70, b=-20, ya=cy(a), yb=cy(b);
+    let fy=a+(cU-ya)*(b-a)/(yb-ya); fy+=(cU-cy(fy))*(b-a)/(yb-ya);
+    featY=fy;
+  }
+  // the end card is taller (it has the button): lift the whole box a little for the finale if needed
+  endShift=RM?0:Math.min(0,(H-capB-endH-gap)-(oY+e.y1*u));
+  scene.style.setProperty("--u",u+"px");
+  scene.style.perspective=(u*PERSP).toFixed(0)+"px";
+  scene.style.top=oY.toFixed(1)+"px";
+  // captions sit halfway between the bottom of the box and the bottom of the screen
+  if(!RM){const boxBot=oY+e.y1*u;
+    panels.slice(1).forEach((el,n)=>{const bb=boxBot+(n===3?endShift:0), ch=el.offsetHeight, t=Math.max(bb+10,bb+(H-bb-ch)/2);
+      el.style.top=(side?(hdr+H-ch)/2:t).toFixed(0)+"px"; el.style.bottom="auto";});
+    // on short screens, shrink the featured pack a touch so it never touches the caption
+    const capTop=Math.min(...panels.slice(1,4).map(el=>parseFloat(el.style.top))), tgt=(hdr+H)/2, half=17.5*featS*u*1.18;
+    if(!side&&tgt+half>capTop-12)featS*=Math.max(.6,(capTop-12-tgt)/half);}
+  // intro pose: the closed box, smaller, centred in the space between the words and "Scroll to open"
+  heroY=0; sH=1; dyH=0; dxH=0;
+  if(!RM){
+    const v0={yaw:mobile?-20:-28,tilt:-24,y:0}, closed=[[-50,-11,-21],[50,-11,-21],[-50,11,21],[50,11,21],[-50,-11,21],[50,-11,21],[-50,11,-21],[50,11,-21]];
+    let x0=1e9,x1=-1e9,a=1e9,b=-1e9; closed.forEach(q=>{const [px,py]=proj(q,v0);x0=Math.min(x0,px);x1=Math.max(x1,px);a=Math.min(a,py);b=Math.max(b,py)});
+    // "Coming soon." and the closed box are one group, centred a little above the middle of the screen
+    const heroH=panels[0].offsetHeight, gapH=mobile?24:36, cueTop=cue.offsetTop, minTop=hdr+14;
+    const aH=Math.max(40,cueTop-16-minTop-heroH-gapH);
+    sH=Math.min(mobile?.96:.92,(W*.86)/((x1-x0)*u),aH/((b-a)*u));
+    const G=heroH+gapH+sH*u*(b-a), gTop=Math.max(minTop,Math.min(H*.45-G/2,cueTop-16-G));
+    panels[0].style.top=gTop.toFixed(0)+"px";
+    dxH=-sH*u*(x0+x1)/2+(W/2-sx);   // the angled box is lopsided: centre what you actually see
+    dyH=gTop+heroH+gapH-oY-sH*u*a;
+  }
+  fxReset();
+  placeStatic();
+}
+
+/* ---------- motion accents ----------
+   Comic "circumfixing" marks: short tapered arcs that echo the box's outline just outside its
+   corners while it turns (stronger on the corner that swings more). Nothing is drawn over the box itself. */
+const fx=$("#fx"), NS="http://www.w3.org/2000/svg";
+const mk=(n)=>{const g=document.createElementNS(NS,"g");g.innerHTML="<path/>".repeat(n);g.style.opacity=0;fx.appendChild(g);return g};
+const corner={g:mk(8),last:null,m:0,px:null};
+corner.g.classList.add("cm");
+let lastP=null;
+function fxSettle(){corner.g.style.transition="opacity .45s ease-out";corner.g.style.opacity=0;corner.m=0}
+function fxReset(){corner.last=null;corner.m=0;corner.px=null;corner.g.style.opacity=0;lastP=null}
+const scr=q=>{const [x,y]=proj(q,CAM);return [W0/2+SC.dx+SC.s*x*u,oY+SC.dy+SC.s*y*u]};
+const V={add:(a,b)=>[a[0]+b[0],a[1]+b[1]],sub:(a,b)=>[a[0]-b[0],a[1]-b[1]],mul:(a,k)=>[a[0]*k,a[1]*k],
+  unit:a=>{const l=Math.hypot(a[0],a[1])||1;return [a[0]/l,a[1]/l]},f:a=>a[0].toFixed(1)+" "+a[1].toFixed(1)};
+/* a tapered arc (thin ends, fuller middle) from A to B bowing through control C */
+function taper(A,B,C,w){
+  const mid=V.mul(V.add(V.add(A,B),V.mul(C,2)),.25), n=V.unit(V.sub(C,V.mul(V.add(A,B),.5)));
+  const C2=V.sub(C,V.mul(n,w*2));
+  return `M${V.f(A)}Q${V.f(C)} ${V.f(B)}Q${V.f(C2)} ${V.f(A)}Z`;
+}
+function silhouette(p){
+  // the box's outer corners on screen (open outer lids raise the top corners)
+  const pts=[];
+  for(const x of [-50,50])for(const y of [-11,11])for(const z of [-21,21])pts.push(scr([x,y,z]));
+  // lids at their actual angle, so marks never land on a lid mid-flip
+  [[-50,-16.5],[-16.9,16.9],[16.5,50]].forEach((xs,i)=>{
+    const t=lerp(90,186,io(seg(p,.012+.03*i,.095+.03*i)))*D, up=i===1?.3:0;
+    const y=-11-up+42.3*Math.cos(t), z=-21+up+42.3*Math.sin(t);
+    xs.forEach(x=>pts.push(scr([x,y,z])));
+  });
+  const best=f=>pts.reduce((a,b)=>f(b)<f(a)?b:a);
+  return [best(q=>q[0]+q[1]),best(q=>-q[0]+q[1]),best(q=>q[0]-q[1]),best(q=>-q[0]-q[1])]; // tl, tr, bl, br
+}
+function accents(p){
+  corner.g.style.transition="";
+  lastP=p;
+  // how fast the box is turning
+  if(corner.last!==null)corner.m=lerp(corner.m,Math.abs(CAM.yaw-corner.last),.4);
+  corner.last=CAM.yaw;
+  const K=silhouette(p), ctr=V.mul(K.reduce((a,b)=>V.add(a,b),[0,0]),.25);
+  const rel=K.map(q=>q[0]-ctr[0]);
+  const vx=corner.px?rel.map((r,n)=>Math.abs(r-corner.px[n])):[0,0,0,0]; corner.px=rel;
+  const vmax=Math.max(...vx,.001), ca=clamp((corner.m-.09)/.45);
+  if(ca<.04)corner.g.style.opacity=0;
+  else{
+    const k=mobile?.75:1, NB=[[1,2],[0,3],[3,0],[2,1]];   // each corner's neighbours: along the top/bottom edge, then the side
+    K.forEach((c,n)=>{
+      const w=Math.max(.3,vx[n]/vmax)*ca;                 // the corner that swings more gets the stronger marks
+      const e1=V.unit(V.sub(K[NB[n][0]],c)), e2=V.unit(V.sub(K[NB[n][1]],c));
+      const out=V.unit(V.sub(c,ctr));
+      const nrm=e=>{let q=[-e[1],e[0]];return (q[0]*out[0]+q[1]*out[1])<0?V.mul(q,-1):q};
+      const n1=nrm(e1), n2=nrm(e2);
+      [[6+5*w,10+16*w,1.25],[11+9*w,6+9*w,.8]].forEach(([d,arm,th],r)=>{
+        d*=k; arm*=k;
+        const A=V.add(V.add(c,V.mul(e1,arm)),V.mul(n1,d)), B=V.add(V.add(c,V.mul(e2,arm)),V.mul(n2,d));
+        const C=V.add(c,V.mul(V.unit(V.add(n1,n2)),d*1.35));
+        const el=corner.g.children[n*2+r];
+        el.setAttribute("d",taper(A,B,C,th*k*(.6+.4*w)));
+        el.style.opacity=(w*(r?.55:1)).toFixed(2);
+      });
+    });
+    corner.g.style.opacity=(.85*Math.min(1,ca*1.4)).toFixed(2);
+  }
+}
+
+let target=0, cur=-1, raf=0;
+function progress(){
+  const total=story.offsetHeight-pin.offsetHeight;
+  return clamp(-story.getBoundingClientRect().top/Math.max(1,total));
+}
+function tick(){
+  raf=0; target=progress();
+  cur=(cur<0||Math.abs(target-cur)>.2)?target:cur+(target-cur)*.18;
+  const done=Math.abs(target-cur)<.0003;
+  if(done)cur=target; else raf=requestAnimationFrame(tick);
+  render(cur); idleCheck(); if(done&&!RM)fxSettle();
+}
+const onScroll=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+/* gentle idle sway on the closed box until the first scroll */
+let idleRaf=0;
+function idleLoop(t){idleRaf=0;if(cur>.008||document.hidden){idle=0;idleT0=0;render(cur);return}
+  if(!idleT0)idleT0=t; const el=t-idleT0; idleAmp=Math.min(1,el/900)*clamp(1-(el-6000)/1400); idle=t;
+  if(el>6000&&idleAmp<=0){idle=0;idleDone=true;render(cur);return}
+  render(cur); idleRaf=requestAnimationFrame(idleLoop)}
+function idleCheck(){if(!RM&&!idleDone&&cur<=.008&&!idleRaf)idleRaf=requestAnimationFrame(idleLoop)}
+let lastW=innerWidth,lastH=innerHeight;
+function onResize(){ if(Math.abs(innerWidth-lastW)>2||Math.abs(innerHeight-lastH)>120){lastW=innerWidth;lastH=innerHeight;layout();cur=-1;onScroll()} }
+
+if(RM){
+  document.documentElement.classList.add("static");
+  layout(); render(1);
+  addEventListener("resize",()=>{layout();render(1)});
+}else{
+  layout(); cur=progress(); render(cur); idleCheck();
+  addEventListener("scroll",onScroll,{passive:true});
+  addEventListener("resize",onResize);
+  document.addEventListener("visibilitychange",idleCheck);
+  document.fonts&&document.fonts.ready.then(()=>{layout();cur=-1;onScroll()});
+}
+
+/* "Join Waitlist" jumps straight there instead of fast-forwarding the whole animation */
+document.addEventListener("click",e=>{
+  const a=e.target.closest('a[href="#waitlist"]'); if(!a)return;
+  e.preventDefault();
+  const root=document.documentElement, prev=root.style.scrollBehavior;
+  root.style.scrollBehavior="auto";
+  scrollTo(0,$("#waitlist").getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(root).getPropertyValue("--hdr"))||64));
+  root.style.scrollBehavior=prev;
+  if(!RM){const w=$(".wl-in");w.classList.remove("in");void w.offsetWidth;w.classList.add("in")}
+  $("#wl-title").focus({preventScroll:true});
+});
+
+/* ---------- brand switch: swipe sideways on the box, tap the side tab, or use ← → ---------- */
+{
+const peek=$("#peek"), live=$("#bswLive");
+const movers=[$("#stage"),$("#fx")], fades=[$(".logo .bn"),peek], els=[...movers,...fades];
+setPeek(BRAND);
+const HOST=/(^|\.)facegals\./i.test(location.hostname)?"gals":/(^|\.)faceguys\./i.test(location.hostname)?"guys":null;
+let want=BRAND;                                   // where the last switch is headed (two quick taps = there and back)
+const other=()=>want==="gals"?"guys":"gals";
+const toward=b=>b==="gals"?-1:1;            // Facegals sits on the right, so going there slides the box left
+const commitAt=()=>Math.min(96,innerWidth*.22);
+let tok=0, anims=[], used=false;
+
+function remember(b){
+  try{localStorage.setItem("fg-brand",b)}catch(_){}
+  const h=b===(HOST||"guys")?"":"#"+b;        // keep the URL clean when it's the domain's own brand
+  if(location.hash!==h)try{history.replaceState(history.state,"",location.pathname+location.search+h)}catch(_){}
+}
+const now=el=>{const c=getComputedStyle(el),m=c.transform;return [m&&m!=="none"?new DOMMatrixReadOnly(m).m41:0,+c.opacity]};
+function play(el,[x0,o0],[x1,o1],ms,ease){
+  const a=el.animate([{transform:`translate3d(${x0}px,0,0)`,opacity:o0},{transform:`translate3d(${x1}px,0,0)`,opacity:o1}],{duration:ms,easing:ease,fill:"forwards"});
+  anims.push(a); return a.finished.catch(()=>{});
+}
+/* Move to brand b. dir: +1 = the box leaves to the right, -1 = to the left.
+   Interruptible: a new call picks up from wherever the last one left the box. b===BRAND just settles it back. */
+async function go(b,dir,say){
+  used=true; want=b;
+  const t=++tok, from=els.map(now);           // read before cancelling
+  anims.forEach(a=>a.cancel()); anims=[];
+  els.forEach(el=>{el.style.transform="";el.style.opacity=""});
+  const D=RM?0:Math.round(Math.min(72,Math.max(32,innerWidth*.08))), isMover=i=>i<movers.length;
+  let inMs=RM?160:280;
+  if(b!==BRAND){
+    await Promise.all(els.map((el,i)=>play(el,from[i],[isMover(i)?from[i][0]+dir*D:0,0],RM?120:170,"cubic-bezier(.4,0,1,1)")));
+    if(t!==tok)return;
+    applyBrand(b); remember(b);               // swapped while the box is out of sight
+    if(say)live.textContent="Showing "+BR[b].name;
+    from.forEach((f,i)=>{f[0]=isMover(i)?-dir*D:0;f[1]=0}); inMs=RM?160:300;
+  }
+  if(from.every(f=>!f[0]&&f[1]===1)){anims=[];return}
+  await Promise.all(els.map((el,i)=>play(el,from[i],[0,1],inMs,"cubic-bezier(.2,.8,.2,1)")));
+  if(t===tok){anims.forEach(a=>a.cancel());anims=[]}
+}
+
+/* the side tab */
+peek.addEventListener("click",()=>go(other(),toward(other()),true));
+
+/* ← → anywhere except while typing (Alt/Cmd+arrow stay Back/Forward) */
+addEventListener("keydown",e=>{
+  if((e.key!=="ArrowLeft"&&e.key!=="ArrowRight")||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented)return;
+  if(e.target.closest&&e.target.closest("input,textarea,select,[contenteditable]"))return;
+  e.preventDefault(); go(other(),e.key==="ArrowRight"?-1:1,true);
+});
+
+/* a #gals / #guys link or a typed hash */
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if((h==="gals"||h==="guys")&&h!==BRAND)go(h,toward(h),true)});
+
+/* swipe on the box: either direction flips to the other version; the box follows the finger a little */
+const EDGE=24, SLOP=10, LOCK=1.3;               // px from screen edge, px before deciding, |dx| must beat |dy| by 30%
+let g=null;
+function pull(dx){
+  if(RM||anims.length)return;                   // mid-switch: let it finish, the release still counts
+  const lim=innerWidth*.16, off=lim*Math.tanh(dx*.7/lim), p=Math.min(1,Math.abs(dx)/commitAt());
+  movers.forEach(el=>{el.style.transform=`translate3d(${off.toFixed(1)}px,0,0)`;el.style.opacity=(1-.3*p).toFixed(3)});
+  peek.style.transform=`translate3d(${(off*.5).toFixed(1)}px,0,0)`;   // the tab leans with the box
+}
+story.addEventListener("touchstart",e=>{
+  g=null;
+  if(e.touches.length!==1)return;
+  const t=e.touches[0];
+  if(t.clientX<EDGE||t.clientX>innerWidth-EDGE)return;          // screen edges belong to Safari's back/forward swipe
+  if(e.target.closest("a,button,input,label,summary,details"))return;
+  g={x:t.clientX,y:t.clientY,axis:"",dx:0,v:0,lx:t.clientX,lt:e.timeStamp};
+},{passive:true});
+story.addEventListener("touchmove",e=>{
+  if(!g)return;
+  if(e.touches.length!==1){if(g.axis)go(BRAND,0);g=null;return}  // second finger: it's a pinch
+  const t=e.touches[0], dx=t.clientX-g.x, dy=t.clientY-g.y;
+  if(!g.axis){
+    if(dx*dx+dy*dy<SLOP*SLOP)return;
+    if(Math.abs(dx)<=LOCK*Math.abs(dy)||!e.cancelable){g=null;return}  // a scroll (or the browser already started one)
+    g.axis="x";
+  }
+  e.preventDefault();                                            // ours now: no vertical drift while swiping
+  const dt=e.timeStamp-g.lt;
+  if(dt>0){g.v=.7*((t.clientX-g.lx)/dt)+.3*g.v;g.lx=t.clientX;g.lt=e.timeStamp}
+  g.dx=dx; pull(dx);
+},{passive:false});
+story.addEventListener("touchend",e=>{
+  if(!g||!g.axis){g=null;return}
+  const {dx,lt}=g, v=e.timeStamp-lt>90?0:g.v; g=null;         // finger paused before lifting: no flick
+  const far=Math.abs(dx)>=commitAt(), flick=Math.abs(dx)>=32&&Math.abs(v)>=.35&&Math.sign(v)===Math.sign(dx);
+  if(far||flick)go(other(),Math.sign(dx),true); else go(BRAND,0);
+},{passive:true});
+story.addEventListener("touchcancel",()=>{if(g&&g.axis)go(BRAND,0);g=null},{passive:true});
+
+/* one-time hint on phones: if they're still looking at the closed box, it leans toward the other version once */
+if(!RM&&matchMedia("(hover:none) and (pointer:coarse)").matches){
+  let seen=false;try{seen=!!localStorage.getItem("fg-hint")}catch(_){}
+  if(!seen)setTimeout(()=>{
+    if(used||g||scrollY>8||document.hidden)return;
+    try{localStorage.setItem("fg-hint","1")}catch(_){}
+    const s=toward(other()), k=[{transform:"none"},{transform:`translate3d(${s*18}px,0,0)`,offset:.4},{transform:`translate3d(${-s*4}px,0,0)`,offset:.75},{transform:"none"}];
+    movers.forEach(el=>el.animate(k,{duration:950,easing:"ease-in-out"}));
+    peek.animate([{translate:"0 0"},{translate:`${s*10}px 0`,offset:.4},{translate:"0 0"}],{duration:950,easing:"ease-in-out"});
+  },2600);
+}
+}
+
+/* ---------- waitlist form ---------- */
+const form=$("#wlForm"),msg=$("#wlMsg"),email=$("#wlEmail");
+email.addEventListener("input",()=>email.removeAttribute("aria-invalid"));
+form.addEventListener("submit",async ev=>{
+  ev.preventDefault();
+  if(!email.checkValidity()){email.setAttribute("aria-invalid","true");msg.textContent="Please enter a valid email address.";email.focus();return}
+  const btn=form.querySelector("button");btn.disabled=true;
+  try{
+    const fd=new FormData(form); fd.set("brand",BR[BRAND].name);
+    if(LIVE){const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(fd).toString()});if(!r.ok)throw 0}
+    else if(WAITLIST_URL){const r=await fetch(WAITLIST_URL,{method:"POST",body:fd,headers:{Accept:"application/json"}});if(!r.ok)throw 0}
+    else{msg.textContent="This is a preview, so nothing was saved. Signups open on faceguys.com.";btn.disabled=false;return}
+    msg.textContent="You're on the list. We'll email you the day we launch.";form.reset();
+  }catch(_){msg.textContent="Something went wrong. Please try again."}
+  btn.disabled=false;
+});
+}
+</script>
+</body>
+</html>
