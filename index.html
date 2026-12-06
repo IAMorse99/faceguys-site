@@ -107,6 +107,13 @@ a{color:inherit}
 .panel .how span{display:inline-block;margin-right:.75em;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 .panel .btn{margin-top:20px}
 .stage{position:absolute;inset:0}
+.stage.top{pointer-events:none}
+.stage.top .pk{visibility:hidden}
+/* big step word behind the box and the pack */
+.bigs{position:absolute;left:50%;top:0;width:0;height:0;pointer-events:none;font-family:"Archivo Black","Arial Black",sans-serif;font-weight:400;letter-spacing:-.01em;color:var(--ink)}
+html.gals .bigs{color:var(--btn)}
+.bigs span{position:absolute;left:0;top:0;transform:translateX(-50%);white-space:nowrap;line-height:.72;opacity:0;will-change:opacity,transform}
+.static .bigs,.static .stage.top{display:none}
 .scene{position:absolute;left:50%;top:0;width:0;height:0;transform-origin:0 0}
 .cue{position:absolute;left:50%;bottom:clamp(16px,3vh,32px);transform:translateX(-50%);font-size:1.05rem;font-weight:500;letter-spacing:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:10px;z-index:3}
 .cue i{width:2px;height:48px;background:linear-gradient(var(--ink),transparent);animation:cue 1.8s ease-in-out 3;transform-origin:top}
@@ -187,9 +194,12 @@ html.gals .card .sp{display:block}
 .lb{width:calc(var(--u)*99);height:calc(var(--u)*41.5);margin-left:calc(var(--u)*-49.5);transform-origin:50% 0;background:var(--lidin);opacity:0}
 /* packets: built at feature size (--pu) and scaled down in the box, so they stay crisp up close */
 .pk,.pkb,.pks{position:absolute;left:0;top:0}
-.pk,.pkb{--pu:calc(var(--u)*1.75);width:calc(var(--pu)*27);height:calc(var(--pu)*35);margin:calc(var(--pu)*-17.5) 0 0 calc(var(--pu)*-13.5)}
+.pk,.pkb{--pu:calc(var(--u)*2.6);width:calc(var(--pu)*27);height:calc(var(--pu)*35);margin:calc(var(--pu)*-17.5) 0 0 calc(var(--pu)*-13.5)}
 /* matte white sachet sealed on all four sides: fine crimp on the top and bottom seals, plain side seals */
-.pk{color:var(--on-pk);overflow:hidden;box-shadow:inset 0 0 0 calc(var(--pu)*.12) rgba(40,50,75,.09);
+.pk{color:var(--on-pk)}
+/* soft shadow under a pack that is out of the box (same plane as the pack, so it can never sort in front of it) */
+.pk .sh{position:absolute;inset:5% 4% 1%;border-radius:calc(var(--pu)*1.5);background:var(--shade);box-shadow:0 calc(var(--pu)*1.2) calc(var(--pu)*3) calc(var(--pu)*.5) var(--shade);opacity:0}
+.pk .bd{position:absolute;inset:0;overflow:hidden;box-shadow:inset 0 0 0 calc(var(--pu)*.12) rgba(40,50,75,.09);
   background:
     repeating-linear-gradient(90deg,rgba(40,50,75,.07) 0 calc(var(--pu)*.1),transparent 0 calc(var(--pu)*.3)) 0 100%/100% 5.4% no-repeat,
     repeating-linear-gradient(0deg,rgba(40,50,75,.05) 0 calc(var(--pu)*.1),transparent 0 calc(var(--pu)*.3)) 0 100%/100% 5.4% no-repeat,
@@ -211,7 +221,7 @@ html.gals .pk .gs{background:linear-gradient(104deg,transparent 41%,#EA5A86 46%,
 /* the wipes underneath sit in shadow */
 .stk1 .pl,.stk2 .pl{background:var(--pk);box-shadow:none}
 .stk1,.stk2{--ridge:rgba(255,255,255,.25)}
-.stk1::after,.stk2::after{content:"";position:absolute;inset:0;background:var(--stk)}
+.stk1 .bd::after,.stk2 .bd::after{content:"";position:absolute;inset:0;background:var(--stk)}
 /* print sits high on the pack, as on the real one: number, face, name, then blank foil */
 .pk .ct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:calc(var(--pu)*3.6)}
 .pk .n{font-family:"Archivo Black","Arial Black",sans-serif;font-weight:400;font-size:calc(var(--pu)*4.2);line-height:1;letter-spacing:.03em;transform:skewX(-10deg) scaleX(1.08)}
@@ -357,17 +367,14 @@ html:not(.js) .story{height:auto}
           <h1 class="lk lk-big" id="heroLk" tabindex="-1"><svg class="fc" viewBox="0 0 100 86" aria-hidden="true"><ellipse cx="50" cy="42" rx="40" ry="37"/><path d="M30 38q6 6 12 0M58 38q6 6 12 0M42 54q8 7 16 0"/></svg><span class="lk-w">Face<span class="lk-s bs">guys</span></span></h1>
         </div>
         <article class="panel step">
-          <p class="kick"><b>01</b></p>
           <h2>Clean</h2>
           <p class="what">Wipes away the day’s dirt, oil and sweat.</p>
         </article>
         <article class="panel step">
-          <p class="kick"><b>02</b></p>
           <h2>Dry</h2>
           <p class="what">A fresh, single-use wipe, so you never touch a towel that’s been sitting in the bathroom.</p>
         </article>
         <article class="panel step">
-          <p class="kick"><b>03</b></p>
           <h2>Moisturize</h2>
           <p class="what">Hydrates so your skin feels soft and smooth all day.</p>
         </article>
@@ -375,8 +382,14 @@ html:not(.js) .story{height:auto}
           <h2>Done in under a minute.</h2>
         </div>
       </div>
+      <!-- the big step word is a backdrop: the box and the pack sit in front of it -->
+      <div class="bigs" id="bigs" aria-hidden="true"><span>STEP 1</span><span>STEP 2</span><span>STEP 3</span></div>
       <div class="stage" id="stage" aria-hidden="true">
         <div class="scene" id="scene"><div class="box" id="box"></div></div>
+      </div>
+      <!-- a pack that is out of the box is drawn here, on its own layer above the box, so nothing can cut through it -->
+      <div class="stage top" id="stage2" aria-hidden="true">
+        <div class="scene" id="scene2"><div class="box" id="box2"></div></div>
       </div>
       <svg class="fx" id="fx" aria-hidden="true"></svg>
       <div class="cue" id="cue" aria-hidden="true">Scroll to open<i></i></div>
@@ -437,7 +450,7 @@ function crimp(){ /* straight-cut edges + a small tear notch on each side, like 
   const y=15.5,h=1.1,d=2.3;
   return `polygon(0% 0%,100% 0%,100% ${y-h}%,${100-d}% ${y}%,100% ${y+h}%,100% 100%,0% 100%,0% ${y+h}%,${d}% ${y}%,0% ${y-h}%)`;
 }
-const packet=s=>`<div class="pk"><i class="pl"></i><div class="ct"><span class="n">${s.n}</span>${face(s.h)}<span class="t">${s.t}</span></div><i class="gs"></i></div>`;
+const packet=s=>`<div class="pk"><i class="sh"></i><div class="bd"><i class="pl"></i><div class="ct"><span class="n">${s.n}</span>${face(s.h)}<span class="t">${s.t}</span></div><i class="gs"></i></div></div>`;
 
 /* Facegals lids: sparkles in the corners of the how-to (size and place vary per lid, like the print) */
 const star=(x,y,w)=>`<svg class="sp" viewBox="0 0 10 10" style="left:${x}%;top:${y}%;width:calc(var(--u)*${w})"><path d="M5 0C5.5 3.2 6.8 4.5 10 5C6.8 5.5 5.5 6.8 5 10C4.5 6.8 3.2 5.5 0 5C3.2 4.5 4.5 3.2 5 0Z"/></svg>`;
@@ -452,12 +465,16 @@ box.innerHTML=`
   <div class="f dv dv1"></div><div class="f dv dv2"></div>
   <div class="f lb"></div>
   ${STEPS.map(s=>`<i class="pks"></i>`).join("")}
-  ${STEPS.map(s=>`<div class="pk stk2"><i class="pl"></i></div>${packet(s).replace('class="pk"','class="pk stk1"')}<i class="pkb"></i>${packet(s)}`).join("")}
+  ${STEPS.map(s=>`<div class="pk stk2"><div class="bd"><i class="pl"></i></div></div>${packet(s).replace('class="pk"','class="pk stk1"')}<i class="pkb"></i>${packet(s)}`).join("")}
   ${STEPS.map((s,n)=>`<div class="lid${n===1?" mid":""}"><div class="lo"><span class="n">${s.n}</span>${face(s.h)}<span class="t">${s.t}</span></div><div class="li"><div class="card"><b>${s.n} ${s.t}</b><p>${s.how}</p>${SPARK[n]}</div></div><i class="lip"></i><i class="tab"></i></div>`).join("")}`;
 const lids=[...box.querySelectorAll(".lid")], tabs=[...box.querySelectorAll(".tab")], lb=box.querySelector(".lb");
 const pks=[...box.querySelectorAll(".pk:not(.stk1):not(.stk2)")], gloss=pks.map(k=>k.querySelector(".gs")), pkb=[...box.querySelectorAll(".pkb")], pkShadow=[...box.querySelectorAll(".pks")];
 const stk1=[...box.querySelectorAll(".stk1")], stk2=[...box.querySelectorAll(".stk2")], stkPrint=stk1.map(k=>k.querySelector(".ct"));
-const CRIMP=crimp(); [...box.querySelectorAll(".pk,.pkb")].forEach(p=>{p.style.clipPath=CRIMP;p.style.webkitClipPath=CRIMP});
+const bigW=[...document.querySelectorAll("#bigs span")];
+/* a second copy of each pack on the layer above the box: a pack switches to it once it is clear of the rim */
+const box2=$("#box2"); box2.innerHTML=STEPS.map(packet).join("");
+const tpk=[...box2.querySelectorAll(".pk")], tgloss=tpk.map(k=>k.querySelector(".gs")), tsh=tpk.map(k=>k.querySelector(".sh"));
+const CRIMP=crimp(); [...box.querySelectorAll(".pk .bd,.pkb"),...box2.querySelectorAll(".pk .bd")].forEach(p=>{p.style.clipPath=CRIMP;p.style.webkitClipPath=CRIMP});
 
 /* ---------- brand (faceguys / facegals) ---------- */
 const BR={guys:{name:"Faceguys",mail:"hello@faceguys.com"},gals:{name:"Facegals",mail:"hello@facegals.com"}};
@@ -476,13 +493,13 @@ if(document.documentElement.classList.contains("ask")){document.documentElement.
 $("#yr").textContent=new Date().getFullYear();
 
 /* ---------- scroll animation ---------- */
-const story=$("#story"),pin=$("#pin"),stage=$("#stage"),scene=$("#scene"),cue=$("#cue"),copy=$("#copy");
+const story=$("#story"),pin=$("#pin"),stage=$("#stage"),scene=$("#scene"),cue=$("#cue"),copy=$("#copy"),bigs=$("#bigs"),scene2=$("#scene2");
 const panels=[...document.querySelectorAll(".panel")]; // hero, 3 steps, end
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t;
 const seg=(p,a,b)=>clamp((p-a)/(b-a));
 const io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, eo=t=>1-Math.pow(1-t,3), ss=t=>t*t*(3-2*t);
 const mix=(A,B,t)=>A.map((v,i)=>lerp(v,B[i],t));
-const D=Math.PI/180, PERSP=270, PK=1.75;   // PK: packets are built 1.75x and scaled down
+const D=Math.PI/180, PERSP=270, PK=2.6;   // PK: packets are built 2.6x (so the big featured pack stays crisp) and scaled down
 let u=5, mobile=false, heroY=0, featY=-60, featS=1.5, oY=0, sH=.8, dyH=0, W0=0;
 const SC={s:1,dy:0,dx:0}; let dxH=0, endShift=0; let CAM={yaw:0,tilt:0,y:0};
 
@@ -499,7 +516,7 @@ const PEEK=i=>[CX[i],-8.5,-2,58,0,0,1];            // slides straight up out of 
 const LIFT=i=>[CX[i],-36,3,10,0,0,1.06];           // clear of the rim
 const PARK=i=>[CX[i],-17,-6,22,0,0,1];             // popped up in its slot
 /* featured pack: centred on screen and square to the camera, so the print never looks stretched */
-const FEAT=(i,k)=>[-28*Math.tan(CAM.yaw*D),featY,28,-CAM.tilt-2,-CAM.yaw+lerp(3,-3,k),lerp(-1,1,k),featS];
+const FEAT=(i,k)=>[-28*Math.tan(CAM.yaw*D),featY,28,-CAM.tilt-2,-CAM.yaw+lerp(9,-9,k),lerp(-1.5,1.5,k),featS];
 const STACK=(i,d)=>[CX[i],-1.4+.848*d,-2-.53*d,58,0,0,1];  // the wipes underneath
 
 /* timeline (0 → 1 across the pinned section) */
@@ -513,6 +530,13 @@ function packetPose(i,p){
   const P=spline([FEAT(i,1),LIFT(i),PARK(i)],ss(k));
   P[1]+=.9*Math.sin(Math.PI*seg(k,.8,1));           // tiny settle as it drops into the slot
   return P;
+}
+/* how far out a pack is: 0 until it is clear of the rim (LIFT), 1 when it is centred; back to 0 as it passes LIFT on the way in */
+function featAmt(i,p){
+  const s=P0+i*PL+.01, r=seg(p,s,s+.085), h=seg(p,s+.085,s+.195), k=seg(p,s+.195,s+.255);
+  if(r<1) return clamp(ss(r)*3-2);
+  if(h<1) return 1;
+  return clamp(1-ss(k)*2);
 }
 const T=(P,extra="")=>`translate3d(${(P[0]*u).toFixed(2)}px,${(P[1]*u).toFixed(2)}px,${(P[2]*u).toFixed(2)}px) rotateY(${P[4].toFixed(2)}deg) rotateX(${P[3].toFixed(2)}deg) rotateZ(${P[5].toFixed(2)}deg) scale(${(P[6]/PK).toFixed(4)})${extra}`;
 function camera(p){
@@ -535,10 +559,10 @@ function render(p){
   const c=camera(p);
   // intro: a smaller box under the words; it grows into the middle as the words leave
   const g=io(seg(p,.03,.15)); SC.s=lerp(sH,1,g); SC.dy=lerp(dyH,0,g)+endShift*io(seg(p,END-.01,END+.05)); SC.dx=lerp(dxH,0,g);
-  scene.style.transform=`translate3d(${SC.dx.toFixed(2)}px,${SC.dy.toFixed(2)}px,0) scale(${SC.s.toFixed(4)})`;
+  scene.style.transform=scene2.style.transform=`translate3d(${SC.dx.toFixed(2)}px,${SC.dy.toFixed(2)}px,0) scale(${SC.s.toFixed(4)})`;
   CAM=c;
   const sway=idle?Math.sin(idle/1500)*1.6*idleAmp:0, bob=idle?Math.sin(idle/1150)*.6*idleAmp:0;
-  box.style.transform=`translate3d(0,${((c.y+bob)*u).toFixed(2)}px,0) rotateX(${c.tilt.toFixed(2)}deg) rotateY(${(c.yaw+sway).toFixed(2)}deg)`;
+  box.style.transform=box2.style.transform=`translate3d(0,${((c.y+bob)*u).toFixed(2)}px,0) rotateX(${c.tilt.toFixed(2)}deg) rotateY(${(c.yaw+sway).toFixed(2)}deg)`;
   let minOpen=1;
   lids.forEach((l,i)=>{
     const a=io(seg(p,.012+.03*i,.095+.03*i)); minOpen=Math.min(minOpen,a);
@@ -550,7 +574,14 @@ function render(p){
   pks.forEach((k,i)=>{
     const P=packetPose(i,p), s0=P0+i*PL+.01;
     k.style.transform=T(P);
-    gloss[i].style.transform=`translateX(${(-14+P[4]*2.2-(P[3]-30)*.25).toFixed(1)}%)`;
+    gloss[i].style.transform=tgloss[i].style.transform=`translateX(${(-14+P[4]*2.2-(P[3]-30)*.25).toFixed(1)}%)`;
+    // the big step word comes in behind the pack as it reaches the middle
+    const f=RM?0:featAmt(i,p), w=ss(seg(f,.3,.95));
+    const out=f>0;                                // clear of the rim: hand over to the copy on the top layer
+    k.style.visibility=pkb[i].style.visibility=out?"hidden":"";
+    tpk[i].style.visibility=out?"visible":"hidden";
+    if(out){tpk[i].style.transform=T(P); tsh[i].style.opacity=(.6*f).toFixed(3);}   // soft shadow so the white pack reads against the white box
+    bigW[i].style.opacity=w.toFixed(3); bigW[i].style.transform=`translate3d(-50%,${((1-w)*.12).toFixed(3)}em,0) scale(${(.94+.06*w).toFixed(4)})`;
     stkPrint[i].style.opacity=(seg(p,s0+.01,s0+.03)*(1-seg(p,s0+.235,s0+.255))).toFixed(3);
     pkb[i].style.transform=T(P,` translateZ(${(-.45*u*PK).toFixed(2)}px)`);
     // soft shadow cast on the open lids behind a lifted packet
@@ -560,10 +591,9 @@ function render(p){
   });
   // words: each step stays up until the next packet starts to lift
   showPanel(panels[0],1-eo(seg(p,.025,.075)));
-  STEPS.forEach((s,i)=>{
-    const st=P0+i*PL+.01, nx=i<2?P0+(i+1)*PL:END;
-    showPanel(panels[i+1],eo(seg(p,st,st+.03))*(1-seg(p,nx-.012,nx+.003)));
-  });
+  // each caption belongs to its pack: it comes in as the pack reaches the middle and leaves as the pack heads back
+  STEPS.forEach((s,i)=>showPanel(panels[i+1],RM?1:ss(seg(featAmt(i,p),.35,.95))));
+
   showPanel(panels[4],eo(seg(p,END+.008,END+.04)));
   cue.style.opacity=(1-seg(p,0,.03)).toFixed(3);
   if(!RM)accents(p);
@@ -586,7 +616,7 @@ function layout(){
   const side=!RM&&innerWidth>innerHeight*1.3&&innerHeight<560;
   document.documentElement.classList.toggle("side",side);
   const sr=stage.getBoundingClientRect(), W=sr.width, H=sr.height, sx=side?W*.32:W/2; W0=2*sx;
-  scene.style.left=sx.toFixed(1)+"px";
+  scene.style.left=scene2.style.left=bigs.style.left=sx.toFixed(1)+"px";
   const hdr=RM?0:(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hdr"))||64);
   // main stage: between the header and the caption under the box
   const capH=RM||side?0:Math.max(...panels.slice(1,4).map(el=>el.offsetHeight)), endH=RM||side?0:panels[4].offsetHeight;
@@ -624,16 +654,29 @@ function layout(){
   }
   // the end card is taller (it has the button): lift the whole box a little for the finale if needed
   endShift=RM?0:Math.min(0,(H-capB-endH-gap)-(oY+e.y1*u));
-  scene.style.setProperty("--u",u+"px");
-  scene.style.perspective=(u*PERSP).toFixed(0)+"px";
-  scene.style.top=oY.toFixed(1)+"px";
+  [scene,scene2].forEach(sc=>{sc.style.setProperty("--u",u+"px"); sc.style.perspective=(u*PERSP).toFixed(0)+"px"; sc.style.top=oY.toFixed(1)+"px"});
   // captions sit halfway between the bottom of the box and the bottom of the screen
   if(!RM){const boxBot=oY+e.y1*u;
     panels.slice(1).forEach((el,n)=>{const bb=boxBot+(n===3?endShift:0), ch=el.offsetHeight, t=Math.max(bb+10,bb+(H-bb-ch)/2);
       el.style.top=(side?(hdr+H-ch)/2:t).toFixed(0)+"px"; el.style.bottom="auto";});
     // on short screens, shrink the featured pack a touch so it never touches the caption
     const capTop=Math.min(...panels.slice(1,4).map(el=>parseFloat(el.style.top))), tgt=(hdr+H)/2, half=17.5*featS*u*1.18;
-    if(!side&&tgt+half>capTop-12)featS*=Math.max(.6,(capTop-12-tgt)/half);}
+    /* Featured pack composition: the big step word, the pack and its caption are one stack, sitting a little
+       above the middle of the screen. The pack is as large as the screen allows; the box stays behind, faded. */
+    const avail=H-hdr, CAP=.72, HID=.4, gapC=mobile?16:24, capS=Math.max(...panels.slice(1,4).map(el=>el.offsetHeight));
+    bigs.style.fontSize="100px"; const wr=Math.max(...bigW.map(e=>e.offsetWidth))/100;
+    let fs=(side?W*.56:Math.min(W*.94,1180))/wr;
+    const above=Math.min((1-HID)*CAP*fs,.17*avail); fs=above/((1-HID)*CAP);          // how much of the word shows above the pack
+    const ph=Math.max(120,side?Math.min(W*.26*35/27,avail-above-28):Math.min(W*.6*35/27,480,avail-above-gapC-capS-(mobile?30:44)));
+    const stackH=above+ph+(side?0:gapC+capS), sTop=hdr+Math.max(8,(avail-stackH)*(side?.5:.4)), pTop=sTop+above, pcy=pTop+ph/2;
+    // box-space height and scale that put the pack's centre there at that size
+    const xc=-28*Math.tan(vMid.yaw*D), tU=(pcy-oY)/u, cyOf=fy=>proj([xc,fy,28],vMid)[1], a0=-90, b0=-10, ya=cyOf(a0), yb=cyOf(b0);
+    let fy=a0+(tU-ya)*(b0-a0)/(yb-ya); fy+=(tU-cyOf(fy))*(b0-a0)/(yb-ya); fy+=(tU-cyOf(fy))*(b0-a0)/(yb-ya); featY=fy;
+    const cyw=Math.cos(vMid.yaw*D),syw=Math.sin(vMid.yaw*D),cxt=Math.cos(vMid.tilt*D),sxt=Math.sin(vMid.tilt*D);
+    const z2=fy*sxt+(-xc*syw+28*cyw)*cxt, kp=PERSP/(PERSP-z2);
+    featS=ph/(35*u*kp);
+    bigs.style.fontSize=fs.toFixed(1)+"px"; bigs.style.top=(pTop-above).toFixed(1)+"px";
+    if(!side)panels.slice(1,4).forEach(el=>{el.style.top=(pTop+ph+gapC).toFixed(0)+"px"});}
   // intro pose: the closed box, smaller, centred in the space between the words and "Scroll to open"
   heroY=0; sH=1; dyH=0; dxH=0;
   if(!RM){
