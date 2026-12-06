@@ -1,0 +1,11 @@
+# Old pages from the previous waitlist site
+/girls        /#gals   302
+/girls.html   /#gals   302
+/choose       /        302
+/choose.html  /        302
+
+# Creator pages (faceguys.com/name, facegals.com/name) live in their own Netlify projects.
+# Anything that isn't a file of this site is passed through to them, as before.
+https://facegals.com/*      https://facegals-creators.netlify.app/:splat  200
+https://www.facegals.com/*  https://facegals-creators.netlify.app/:splat  200
+/*                          https://faceguys-creators.netlify.app/:splat  200
