@@ -108,7 +108,9 @@ a{color:inherit}
 .panel .btn{margin-top:20px}
 .stage{position:absolute;inset:0}
 .stage.top{pointer-events:none}
-.stage.top .pk{visibility:hidden}
+/* the copy of a pack shown while it is out of the box: built large so it stays sharp, and only present while it is out */
+.stage.top .pk{--pu:calc(var(--u)*2.6);display:none}
+#box .sh{display:none}
 /* big step word behind the box and the pack */
 .bigs{position:absolute;left:50%;top:0;width:0;height:0;pointer-events:none;font-family:"Archivo Black","Arial Black",sans-serif;font-weight:400;letter-spacing:-.01em;color:var(--ink)}
 html.gals .bigs{color:var(--btn)}
@@ -194,7 +196,7 @@ html.gals .card .sp{display:block}
 .lb{width:calc(var(--u)*99);height:calc(var(--u)*41.5);margin-left:calc(var(--u)*-49.5);transform-origin:50% 0;background:var(--lidin);opacity:0}
 /* packets: built at feature size (--pu) and scaled down in the box, so they stay crisp up close */
 .pk,.pkb,.pks{position:absolute;left:0;top:0}
-.pk,.pkb{--pu:calc(var(--u)*2.6);width:calc(var(--pu)*27);height:calc(var(--pu)*35);margin:calc(var(--pu)*-17.5) 0 0 calc(var(--pu)*-13.5)}
+.pk,.pkb{--pu:calc(var(--u)*1.3);width:calc(var(--pu)*27);height:calc(var(--pu)*35);margin:calc(var(--pu)*-17.5) 0 0 calc(var(--pu)*-13.5)}
 /* matte white sachet sealed on all four sides: fine crimp on the top and bottom seals, plain side seals */
 .pk{color:var(--on-pk)}
 /* soft shadow under a pack that is out of the box (same plane as the pack, so it can never sort in front of it) */
@@ -499,7 +501,7 @@ const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t;
 const seg=(p,a,b)=>clamp((p-a)/(b-a));
 const io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, eo=t=>1-Math.pow(1-t,3), ss=t=>t*t*(3-2*t);
 const mix=(A,B,t)=>A.map((v,i)=>lerp(v,B[i],t));
-const D=Math.PI/180, PERSP=270, PK=2.6;   // PK: packets are built 2.6x (so the big featured pack stays crisp) and scaled down
+const D=Math.PI/180, PERSP=270, PK=1.3, PKT=2.6;   // packs in the box are built 1.3x and scaled down; the copy that is out of the box is built 2.6x so it stays crisp when large
 let u=5, mobile=false, heroY=0, featY=-60, featS=1.5, oY=0, sH=.8, dyH=0, W0=0;
 const SC={s:1,dy:0,dx:0}; let dxH=0, endShift=0; let CAM={yaw:0,tilt:0,y:0};
 
@@ -538,7 +540,7 @@ function featAmt(i,p){
   if(h<1) return 1;
   return clamp(1-ss(k)*2);
 }
-const T=(P,extra="")=>`translate3d(${(P[0]*u).toFixed(2)}px,${(P[1]*u).toFixed(2)}px,${(P[2]*u).toFixed(2)}px) rotateY(${P[4].toFixed(2)}deg) rotateX(${P[3].toFixed(2)}deg) rotateZ(${P[5].toFixed(2)}deg) scale(${(P[6]/PK).toFixed(4)})${extra}`;
+const T=(P,extra="",PK=1.3)=>`translate3d(${(P[0]*u).toFixed(2)}px,${(P[1]*u).toFixed(2)}px,${(P[2]*u).toFixed(2)}px) rotateY(${P[4].toFixed(2)}deg) rotateX(${P[3].toFixed(2)}deg) rotateZ(${P[5].toFixed(2)}deg) scale(${(P[6]/PK).toFixed(4)})${extra}`;
 function camera(p){
   const o=eo(seg(p,OPEN[0],OPEN[1])), m=seg(p,P0,END), e=io(seg(p,END,1));
   const yawMid=mobile?lerp(-6,-2,m):lerp(-10,-4,m);
@@ -568,7 +570,7 @@ function render(p){
     const a=io(seg(p,.012+.03*i,.095+.03*i)); minOpen=Math.min(minOpen,a);
     const lx=[-33.25,0,33.25][i], up=i===1?.3:0;
     l.style.transform=`translate3d(${(lx*u).toFixed(2)}px,${((-11-up)*u).toFixed(2)}px,${((-21+up)*u).toFixed(2)}px) rotateX(${lerp(90,186,a).toFixed(2)}deg)`;
-    tabs[i].style.transform=`translateY(${(.35*u).toFixed(2)}px) rotateX(${lerp(-78,0,a).toFixed(1)}deg) scaleY(${lerp(.38,1,a).toFixed(3)})`;
+    tabs[i].style.transform=`translateY(${(.35*u).toFixed(2)}px) rotateX(${lerp(-90,0,a).toFixed(1)}deg) scaleY(${lerp(.38,1,a).toFixed(3)})`;
   });
   lb.style.opacity=minOpen>.97?1:0;
   pks.forEach((k,i)=>{
@@ -579,8 +581,8 @@ function render(p){
     const f=RM?0:featAmt(i,p), w=ss(seg(f,.3,.95));
     const out=f>0;                                // clear of the rim: hand over to the copy on the top layer
     k.style.visibility=pkb[i].style.visibility=out?"hidden":"";
-    tpk[i].style.visibility=out?"visible":"hidden";
-    if(out){tpk[i].style.transform=T(P); tsh[i].style.opacity=(.6*f).toFixed(3);}   // soft shadow so the white pack reads against the white box
+    tpk[i].style.display=out?"block":"none";
+    if(out){tpk[i].style.transform=T(P,"",PKT); tsh[i].style.opacity=(.6*f).toFixed(3);}   // soft shadow so the white pack reads against the white box
     bigW[i].style.opacity=w.toFixed(3); bigW[i].style.transform=`translate3d(-50%,${((1-w)*.12).toFixed(3)}em,0) scale(${(.94+.06*w).toFixed(4)})`;
     stkPrint[i].style.opacity=(seg(p,s0+.01,s0+.03)*(1-seg(p,s0+.235,s0+.255))).toFixed(3);
     pkb[i].style.transform=T(P,` translateZ(${(-.45*u*PK).toFixed(2)}px)`);
