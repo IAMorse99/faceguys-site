@@ -683,8 +683,8 @@ function layout(){
     const cyw=Math.cos(vMid.yaw*D),syw=Math.sin(vMid.yaw*D),cxt=Math.cos(vMid.tilt*D),sxt=Math.sin(vMid.tilt*D);
     const z2=fy*sxt+(-xc*syw+28*cyw)*cxt, kp=PERSP/(PERSP-z2);
     featS=ph/(35*u*kp);
-    // on phones the word sits higher: only a sliver of it tucks behind the pack
-    bigs.style.fontSize=fs.toFixed(1)+"px"; bigs.style.top=Math.max(hdr+6,pTop-(mobile&&!side?(1-.12)*CAP*fs:above)).toFixed(1)+"px";
+    // on phones the word sits clear above the pack, with a small gap
+    bigs.style.fontSize=fs.toFixed(1)+"px"; bigs.style.top=Math.max(hdr+6,pTop-(mobile&&!side?1.14*CAP*fs:above)).toFixed(1)+"px";
     if(!side)panels.slice(1,4).forEach(el=>{el.style.top=(pTop+ph+gapC).toFixed(0)+"px"});}
   // intro pose: the closed box, smaller, centred in the space between the words and "Scroll to open"
   heroY=0; sH=1; dyH=0; dxH=0;
