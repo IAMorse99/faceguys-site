@@ -4,11 +4,11 @@
 
 const BRANDS = {
   Faceguys: {
-    name: "Faceguys", domain: "faceguys.com", from: "Faceguys <hello@faceguys.com>", logo: "logo-faceguys.png", logoW: 254,
+    name: "Faceguys", domain: "faceguys.com", from: "Faceguys <hello@faceguys.com>", logo: "logo-faceguys.png", logoW: 272, logoH: 70,
     page: "#0A0A0A", mark: "#FFFFFF", ink: "#FFFFFF", ink2: "#D2D2D2", muted: "#9C9C9C", line: "#2A2A2A",
   },
   Facegals: {
-    name: "Facegals", domain: "facegals.com", from: "Facegals <hello@facegals.com>", logo: "logo-facegals.png", logoW: 243,
+    name: "Facegals", domain: "facegals.com", from: "Facegals <hello@facegals.com>", logo: "logo-facegals.png", logoW: 272, logoH: 72,
     page: "#FBE3EA", mark: "#C9245A", ink: "#2B1E22", ink2: "#56424A", muted: "#75606A", line: "#EFC3D0",
   },
 };
@@ -39,7 +39,7 @@ const html = (b) => {
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:480px;">
         <tr>
           <td align="center" style="padding-bottom:22px;">
-            <img src="${SITE}/email/${b.logo}" width="${b.logoW}" height="64" alt="${b.name}" style="display:block;margin:0 auto;border:0;width:${b.logoW}px;height:64px;font-family:'Arial Black',Arial,sans-serif;font-size:32px;line-height:64px;color:${b.mark};text-align:center;">
+            <img src="${SITE}/email/${b.logo}" width="${b.logoW}" height="${b.logoH}" alt="${b.name}" style="display:block;margin:0 auto;border:0;width:${b.logoW}px;height:${b.logoH}px;font-family:'Arial Black',Arial,sans-serif;font-size:32px;line-height:${b.logoH}px;color:${b.mark};text-align:center;">
           </td>
         </tr>
         <tr>
