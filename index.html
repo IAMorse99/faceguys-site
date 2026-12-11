@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Faceguys &amp; Facegals: coming soon</title>
 <meta name="description" content="Faceguys and Facegals: a 3-step skincare routine in under 60 seconds. Coming soon.">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FFFFFF" id="themeColor">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Faceguys &amp; Facegals">
 <meta property="og:title" content="Faceguys &amp; Facegals: coming soon">
@@ -73,19 +73,18 @@ a{color:inherit}
 .skip:focus{top:12px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
-/* Buttons */
+/* Buttons: pills that squish when pressed and spring back */
 .btn{display:inline-flex;align-items:center;justify-content:center;font:600 1.02rem/1 "Poppins",sans-serif;letter-spacing:0;text-decoration:none;
-  background:var(--btn);color:var(--btn-ink);border:0;border-radius:6px;padding:18px 30px;cursor:pointer;transition:background-color .15s}
-.btn:hover{background:var(--btn-hover)}
-.btn:active{transform:translateY(1px)}
+  background:var(--btn);color:var(--btn-ink);border:0;border-radius:999px;padding:18px 30px;cursor:pointer;
+  transition:background-color .15s,transform .45s cubic-bezier(.3,1.8,.4,1);-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+@media (hover:hover){.btn:hover{background:var(--btn-hover)}}
+.btn:active{transform:scale(.93);transition-duration:.15s,.1s}
 .btn:disabled{opacity:.6;cursor:default;transform:none}
-.btn-sm{font-size:1.1rem;padding:18px 32px;border-radius:6px}
+.btn-sm{font-size:1.1rem;padding:18px 32px}
 
 /* Header (solid, no backdrop blur over the moving 3D scene) */
 .hdr{position:fixed;inset:0 0 auto;z-index:40;height:var(--hdr);display:flex;align-items:center;justify-content:center;padding:0 clamp(16px,4vw,48px);background:var(--page)}
 .logo{position:absolute;left:clamp(16px,4vw,48px);top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:8px;font-family:"Archivo Black","Arial Black",sans-serif;font-weight:400;font-size:1.25rem;letter-spacing:.01em;text-decoration:none;color:var(--ink)}
-.logo svg{width:30px;height:26px}
-.logo .fc{stroke-width:7}
 
 /* ---------- Scroll story ---------- */
 .story{position:relative;height:520vh}
@@ -106,6 +105,10 @@ a{color:inherit}
 .panel .how{margin:14px auto 0;padding-top:12px;border-top:1px solid var(--line);font-size:.94rem;color:var(--ink-2);max-width:58ch}
 .panel .how span{display:inline-block;margin-right:.75em;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 .panel .btn{margin-top:20px}
+html.gals .cap{display:inline-block;vertical-align:top;max-width:min(100%,560px);padding:13px 26px 17px;border-radius:30px;background:var(--btn)}
+html.gals .cap h2,html.gals .cap .what{color:#fff}
+html.gals .cap h2{margin-top:0}
+html.gals .cap .what{margin-top:6px;max-width:30ch}
 .stage{position:absolute;inset:0}
 .stage.top{pointer-events:none}
 /* the copy of a pack shown while it is out of the box: built large so it stays sharp, and only present while it is out */
@@ -117,13 +120,16 @@ html.gals .bigs{color:var(--btn)}
 .bigs span{position:absolute;left:0;top:0;transform:translateX(-50%);white-space:nowrap;line-height:.72;opacity:0;will-change:opacity,transform}
 .static .bigs,.static .stage.top{display:none}
 .scene{position:absolute;left:50%;top:0;width:0;height:0;transform-origin:0 0}
-.cue{position:absolute;left:50%;bottom:clamp(16px,3vh,32px);transform:translateX(-50%);font-size:1.05rem;font-weight:500;letter-spacing:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:10px;z-index:3}
-.cue i{width:2px;height:48px;background:linear-gradient(var(--ink),transparent);animation:cue 1.8s ease-in-out 3;transform-origin:top}
+/* "Scroll to open": the words over a round arrow bubble that bobs; tapping it opens the box for you */
+.cue{position:absolute;left:50%;bottom:clamp(14px,2.8vh,30px);transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:12px;
+  font:600 1rem/1 "Poppins",sans-serif;letter-spacing:0;color:var(--ink);background:none;border:0;padding:8px 16px;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.cue i{width:46px;height:46px;border-radius:50%;background:var(--btn);color:var(--btn-ink);display:grid;place-items:center;animation:cue 1.7s cubic-bezier(.45,0,.55,1) infinite;transition:background-color .5s linear}
+.cue svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
 /* motion accents: tiny ink strokes that only show while something moves */
 .fx{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
 .fx path{fill:none;stroke:var(--fx);stroke-width:var(--fxw);stroke-linecap:round}
 .fx .cm path{stroke:none;fill:var(--fx)}
-@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@keyframes cue{0%,100%{transform:translateY(-3px)}50%{transform:translateY(6px) scale(1.05,.95)}}
 
 /* ---------- The 3D box (sizes in --u = 1% of box width) ----------
    Planes never touch or cross (>= .3u apart) so Safari sorts them cleanly. */
@@ -238,13 +244,19 @@ html.gals .pk .t{font-size:calc(var(--pu)*2.7)}
 /* ---------- Waitlist ---------- */
 .wl{padding:clamp(72px,9vw,112px) 24px;text-align:center;background:var(--page);scroll-margin-top:var(--hdr);min-height:calc(100vh - var(--hdr) - 110px);min-height:calc(100svh - var(--hdr) - 110px);display:flex;flex-direction:column;justify-content:center}
 .wl-in{width:100%;max-width:620px;margin:0 auto}
-.wl-in.in{animation:wlIn .7s cubic-bezier(.2,.8,.2,1) both}
-@keyframes wlIn{from{opacity:0;transform:translateY(16px)}}
+.wl-in.arm h2,.wl-in.arm #wlEmail,.wl-in.arm form .btn{opacity:0}
+.wl-in.in h2,.wl-in.in #wlEmail,.wl-in.in form .btn{animation:pop .6s cubic-bezier(.3,1.55,.45,1) backwards}
+.wl-in.in #wlEmail{animation-delay:.08s}
+.wl-in.in form .btn{animation-delay:.16s}
+.wl-in.in.trip h2{animation-delay:.14s}
+.wl-in.in.trip #wlEmail{animation-delay:.24s}
+.wl-in.in.trip form .btn{animation-delay:.44s}
+@keyframes pop{from{opacity:0;transform:translateY(22px) scale(.86)}}
 .wl h2{font-size:clamp(1.9rem,3.1vw,2.75rem);font-weight:700;letter-spacing:-.03em;line-height:1.08;outline:none;text-wrap:balance;max-width:18ch;margin:0 auto}
 .wl .lead{font-size:1.1rem;color:var(--ink-2);margin:18px auto 0;max-width:34ch;text-wrap:pretty}
 .wl form{display:flex;gap:10px;margin:30px auto 0;max-width:500px}
-.wl input{flex:1;min-width:0;font:inherit;font-size:1rem;height:52px;padding:0 16px;border:1px solid var(--field);border-radius:6px;background:var(--input,#fff);color:var(--ink)}
-.wl .btn{height:52px;padding:0 26px}
+.wl input{flex:1;min-width:0;font:inherit;font-size:1rem;height:56px;padding:0 24px;border:1.5px solid var(--field);border-radius:999px;background:var(--input,#fff);color:var(--ink)}
+.wl .btn{height:56px;padding:0 32px}
 .wl input:focus{outline:3px solid var(--accent);outline-offset:2px;border-color:var(--ink)}
 .wl input[aria-invalid="true"]{border-color:#B3261E}
 .wl .fine{font-size:.82rem;color:var(--muted);margin-top:14px}
@@ -267,31 +279,40 @@ body,.pin,.hdr,.wl,footer,.gate-bg{transition:background-color .5s linear,border
 
 /* ---------- The question: "guy face or gal face?" ---------- */
 .lk{display:inline-flex;align-items:center;gap:.2em;font-family:"Archivo Black","Arial Black",sans-serif;font-weight:400;letter-spacing:.01em;line-height:1;color:var(--ink);white-space:nowrap;margin:0}
-.lk svg{width:1.06em;height:.92em;flex:none}
-.lk .fc{stroke-width:6.5}
-.lk-big,.panel h1.lk{font-size:clamp(3.4rem,5vw,5rem);font-weight:400;letter-spacing:.01em;line-height:1;margin-top:0}
+.lk-big,.panel h1.lk{font-size:clamp(3.6rem,5.6vw,5.6rem);font-weight:400;letter-spacing:.01em;line-height:1;margin-top:0}
 html.gals .lk,html.gals .logo{color:var(--btn)}
 .lk-s{display:inline-block;transform-origin:0 70%}
 .lk-s.q{color:#A6A6A6;transform-origin:50% 80%;animation:qw 2.8s ease-in-out infinite}
 @keyframes qw{0%,60%,100%{transform:rotate(0)}68%{transform:rotate(-10deg)}78%{transform:rotate(9deg)}88%{transform:rotate(-4deg)}}
-.gate{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.gate{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;overflow:hidden}
 html.ask .gate{display:flex}
 html.ask,html.ask body{overflow:hidden}
 html.ask #heroLk{visibility:hidden}
 .gate-bg{position:absolute;inset:0;background:var(--page)}
-.gate>:not(.gate-bg){position:relative}
+/* the bubble you pick grows from where it sits until it is the whole page */
+.gate-fl{position:absolute;left:0;top:0;border-radius:50%;transform:scale(0);pointer-events:none;will-change:transform}
+.gate>:not(.gate-bg):not(.gate-fl){position:relative}
 html.ask:not(.fr) .gate>:not(.gate-bg){opacity:0}
 .gate .lk-big{transition:opacity .25s}
-.gate-q{font-size:clamp(1.08rem,1.5vw,1.3rem);font-weight:500;color:var(--ink-2);margin-top:clamp(20px,3.2vh,30px);transition:opacity .25s}
-.gate-b{display:flex;gap:12px;margin-top:clamp(20px,3.4vh,32px);transition:opacity .25s}
-.gate-b .btn{min-width:150px;padding:19px 26px;font-size:1.06rem}
-.gb-guys,.gb-guys:hover{background:#111;color:#fff}.gb-guys:hover{background:#000}
-.gb-gals{background:#C9245A;color:#fff}.gb-gals:hover{background:#AE1C4C}
-.gate.picked .gate-q,.gate.picked .gate-b{opacity:0;pointer-events:none}
+.gate-q{font-size:clamp(1.08rem,1.5vw,1.3rem);font-weight:500;color:#4a4a4a;margin-top:clamp(16px,2.6vh,26px);transition:opacity .2s}
+/* two round bubbles, floating a little out of step */
+.gate-b{display:flex;gap:clamp(14px,4vw,24px);margin-top:clamp(30px,5vh,52px)}
+.gate-b .btn{width:clamp(124px,37vw,168px);aspect-ratio:1;padding:0;border-radius:50%;font-size:clamp(1.06rem,4.4vw,1.22rem);animation:bob 3.6s ease-in-out infinite}
+.gate-b .btn+.btn{animation-delay:-1.8s}
+@keyframes bob{0%,100%{translate:0 -5px}50%{translate:0 5px}}
+@media (hover:hover){.gate-b .btn:hover{transform:scale(1.06)}}
+.gb-guys,.gb-guys:hover{background:#111;color:#fff}
+.gb-gals,.gb-gals:hover{background:#C9245A;color:#fff}
+.gate.picked .gate-q{opacity:0}
+.gate.picked .gate-b .btn{pointer-events:none;animation-play-state:paused;transform:scale(0);transition:transform .26s cubic-bezier(.5,-.45,.85,.45)}
+.gate.picked .gate-b .btn.on{transform:none;opacity:0;transition:opacity .14s}
 html:not(.js) .gate{display:none}
 .again{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .again:hover{color:var(--ink)}
-@media (prefers-reduced-motion:reduce){.lk-s.q{animation:none}}
+@media (prefers-reduced-motion:reduce){.lk-s.q,.gate-b .btn,.cue i{animation:none}}
+
+/* the waitlist button's colour grows over the screen as a circle, then settles into the Join button */
+.fl{position:fixed;left:0;top:0;z-index:70;border-radius:50%;background:var(--btn);pointer-events:none;display:none;will-change:transform}
 
 /* ---------- Phones / tall screens: words on top, box underneath ---------- */
 @media (max-width:860px),(max-aspect-ratio:1/1){
@@ -299,7 +320,7 @@ html:not(.js) .gate{display:none}
   .btn-sm{font-size:.95rem;padding:14px 18px}
   :root{--fxw:1.8px}
   .panel{width:calc(100% - 40px)}
-  .lk-big,.panel h1.lk{font-size:clamp(2.2rem,10.4vw,4.2rem)}
+  .lk-big,.panel h1.lk{font-size:clamp(2.6rem,12.6vw,4.6rem)}
   .panel h2{font-size:clamp(1.9rem,5vw,2.6rem);letter-spacing:-.02em;margin-top:2px}
   .panel.end h2{font-size:clamp(2.15rem,5.6vw,3rem)}
   .panel .what{font-size:clamp(1.06rem,2.4vw,1.25rem);margin-top:6px;max-width:32ch}
@@ -307,15 +328,13 @@ html:not(.js) .gate{display:none}
   .hero .what{font-size:1.06rem;margin-top:8px}
   .panel .how{margin-top:10px;padding-top:9px;font-size:.84rem;line-height:1.45;max-width:46ch}
   .panel .btn{margin-top:14px}
-  .cue{font-size:.95rem;gap:8px}.cue i{height:40px}
+  .cue{font-size:.95rem;gap:10px}.cue i{width:42px;height:42px}
   .logo{font-size:1.2rem}
 }
 /* phones: just the button, centred */
 @media (max-width:600px){
   .hdr .logo{display:none}
   .hdr .btn{white-space:nowrap}
-  .gate-b{width:100%;max-width:340px}
-  .gate-b .btn{flex:1;min-width:0}
 }
 @media (max-width:860px) and (max-height:600px),(max-aspect-ratio:1/1) and (max-height:600px){
   .panel h1{font-size:2.4rem}.panel h2{font-size:1.65rem}.panel .what{font-size:.95rem}.panel .how{font-size:.78rem;margin-top:7px;padding-top:7px}
@@ -352,38 +371,46 @@ html:not(.js) .story{height:auto}
   <mask id="fm-lr" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="130"><rect x="-20" y="-20" width="140" height="130" fill="#fff"/><ellipse cx="20" cy="64" rx="13.5" ry="18" transform="rotate(32 20 64)" fill="#000"/><ellipse cx="80" cy="64" rx="13.5" ry="18" transform="rotate(-32 80 64)" fill="#000"/></mask>
 </defs></svg>
 <header class="hdr">
-  <a class="logo" href="#top" aria-label="Faceguys, back to top"><svg class="fc" viewBox="0 0 100 86" aria-hidden="true"><ellipse cx="50" cy="42" rx="40" ry="37"/><path d="M30 38q6 6 12 0M58 38q6 6 12 0M42 54q8 7 16 0"/></svg><span class="bn">Faceguys</span></a>
+  <a class="logo" href="#top" aria-label="Faceguys, back to top"><span class="bn">Faceguys</span></a>
   <a class="btn btn-sm" href="#waitlist">Join the waitlist</a>
 </header>
 <div class="gate" id="gate" role="group" aria-labelledby="gateQ">
   <div class="gate-bg" id="gateBg"></div>
-  <p class="lk lk-big" id="gateLk" aria-hidden="true"><svg class="fc" viewBox="0 0 100 86" aria-hidden="true"><ellipse cx="50" cy="42" rx="40" ry="37"/><path d="M30 38q6 6 12 0M58 38q6 6 12 0M42 54q8 7 16 0"/></svg><span class="lk-w">Face<span class="lk-s q" id="gateS">?</span></span></p>
+  <i class="gate-fl" id="gateFl" aria-hidden="true"></i>
+  <p class="lk lk-big" id="gateLk" aria-hidden="true"><span class="lk-w">Face<span class="lk-s q" id="gateS">?</span></span></p>
   <p class="gate-q" id="gateQ">Real quick… guy face or gal face?</p>
   <div class="gate-b"><button type="button" class="btn gb-guys" data-b="guys">Guy face</button><button type="button" class="btn gb-gals" data-b="gals">Gal face</button></div>
 </div>
 <p class="sr-only" id="bswLive" role="status" aria-live="polite"></p>
+<i class="fl" id="fl" aria-hidden="true"></i>
 
 <main id="top">
   <section class="story" id="story" aria-label="What's in the box">
     <div class="pin" id="pin">
       <div class="copy" id="copy">
         <div class="panel hero">
-          <h1 class="lk lk-big" id="heroLk" tabindex="-1"><svg class="fc" viewBox="0 0 100 86" aria-hidden="true"><ellipse cx="50" cy="42" rx="40" ry="37"/><path d="M30 38q6 6 12 0M58 38q6 6 12 0M42 54q8 7 16 0"/></svg><span class="lk-w">Face<span class="lk-s bs">guys</span></span></h1>
+          <h1 class="lk lk-big" id="heroLk" tabindex="-1"><span class="lk-w">Face<span class="lk-s bs">guys</span></span></h1>
         </div>
         <article class="panel step">
-          <h2>Clean</h2>
-          <p class="what">Wipes away the day’s dirt, oil and sweat.</p>
+          <div class="cap">
+            <h2>Clean</h2>
+            <p class="what">Wipes away the day’s dirt, oil and sweat.</p>
+          </div>
         </article>
         <article class="panel step">
-          <h2>Dry</h2>
-          <p class="what">A fresh, single-use wipe, so you never touch a towel that’s been sitting in the bathroom.</p>
+          <div class="cap">
+            <h2>Dry</h2>
+            <p class="what">A fresh, single-use wipe, so you never touch a towel that’s been sitting in the bathroom.</p>
+          </div>
         </article>
         <article class="panel step">
-          <h2>Moisturize</h2>
-          <p class="what">Hydrates so your skin feels soft and smooth all day.</p>
+          <div class="cap">
+            <h2>Moisturize</h2>
+            <p class="what">Hydrates so your skin feels soft and smooth all day.</p>
+          </div>
         </article>
         <div class="panel end">
-          <p class="lk lk-big"><svg class="fc" viewBox="0 0 100 86" aria-hidden="true"><ellipse cx="50" cy="42" rx="40" ry="37"/><path d="M30 38q6 6 12 0M58 38q6 6 12 0M42 54q8 7 16 0"/></svg><span class="lk-w">Face<span class="lk-s bs">guys</span></span></p>
+          <p class="lk lk-big"><span class="lk-w">Face<span class="lk-s bs">guys</span></span></p>
         </div>
       </div>
       <!-- the big step word is a backdrop: the box and the pack sit in front of it -->
@@ -396,7 +423,7 @@ html:not(.js) .story{height:auto}
         <div class="scene" id="scene2"><div class="box" id="box2"></div></div>
       </div>
       <svg class="fx" id="fx" aria-hidden="true"></svg>
-      <div class="cue" id="cue" aria-hidden="true">Scroll to open<i></i></div>
+      <button class="cue" id="cue" type="button">Scroll to open<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></svg></i></button>
     </div>
   </section>
 
@@ -484,19 +511,20 @@ const tpk=[...box2.querySelectorAll(".pk")], tgloss=tpk.map(k=>k.querySelector("
 const CRIMP=crimp(); [...box.querySelectorAll(".pk .bd,.pkb"),...box2.querySelectorAll(".pk .bd")].forEach(p=>{p.style.clipPath=CRIMP;p.style.webkitClipPath=CRIMP});
 
 /* ---------- brand (faceguys / facegals) ---------- */
-const BR={guys:{name:"Faceguys",mail:"hello@faceguys.com"},gals:{name:"Facegals",mail:"hello@facegals.com"}};
+const BR={guys:{name:"Faceguys",mail:"hello@faceguys.com",page:[10,10,10],dot:[17,17,17]},gals:{name:"Facegals",mail:"hello@facegals.com",page:[251,227,234],dot:[201,36,90]}};
+const rgb=c=>`rgb(${c.map(v=>Math.round(v)).join(",")})`, themeColor=c=>{const m=document.getElementById("themeColor");if(m)m.content=c};
 let BRAND=document.documentElement.classList.contains("gals")?"gals":"guys";
 function applyBrand(b){
   BRAND=b; const cl=document.documentElement.classList; cl.toggle("gals",b==="gals"); cl.toggle("guys",b==="guys");
   $$(".bn").forEach(e=>e.textContent=BR[b].name); $$(".bs").forEach(e=>e.textContent=b);
   $$(".mail").forEach(a=>{a.href="mailto:"+BR[b].mail;a.textContent=BR[b].mail});
   $(".logo").setAttribute("aria-label",BR[b].name+": ask me again");
-  document.title=BR[b].name+": coming soon";
+  document.title=BR[b].name+": coming soon"; themeColor(rgb(BR[b].page));
 }
 window.applyBrand=applyBrand;
 const NEUTRAL_TITLE=document.title;
 applyBrand(BRAND);
-if(document.documentElement.classList.contains("ask")){document.documentElement.classList.remove("guys","gals");document.title=NEUTRAL_TITLE}
+if(document.documentElement.classList.contains("ask")){document.documentElement.classList.remove("guys","gals");document.title=NEUTRAL_TITLE;themeColor("#FFFFFF")}
 $("#yr").textContent=new Date().getFullYear();
 
 /* ---------- scroll animation ---------- */
@@ -602,7 +630,7 @@ function render(p){
   STEPS.forEach((s,i)=>showPanel(panels[i+1],RM?1:ss(seg(featAmt(i,p),.35,.95))));
 
   showPanel(panels[4],eo(seg(p,END+.008,END+.04)));
-  cue.style.opacity=(1-seg(p,0,.03)).toFixed(3);
+  const co=1-seg(p,0,.03); cue.style.opacity=co.toFixed(3); cue.style.visibility=co>0?"":"hidden";
   if(!RM)accents(p);
 }
 function placeStatic(){
@@ -670,7 +698,7 @@ function layout(){
     const capTop=Math.min(...panels.slice(1,4).map(el=>parseFloat(el.style.top))), tgt=(hdr+H)/2, half=17.5*featS*u*1.18;
     /* Featured pack composition: the big step word, the pack and its caption are one stack, sitting a little
        above the middle of the screen. The pack is as large as the screen allows; the box stays behind, faded. */
-    const avail=H-hdr, CAP=.72, HID=.4, gapC=mobile?16:24, capS=Math.max(...panels.slice(1,4).map(el=>el.offsetHeight));
+    const avail=H-hdr, CAP=.72, HID=.4, gapC=(mobile?16:24)+(document.documentElement.classList.contains("gals")?(mobile?16:12):0), capS=Math.max(...panels.slice(1,4).map(el=>el.offsetHeight));
     bigs.style.fontSize="100px"; const wr=Math.max(...bigW.map(e=>e.offsetWidth))/100;
     let fs=(side?W*.56:Math.min(W*.94,1180))/wr;
     const above=Math.min((1-HID)*CAP*fs,.17*avail); fs=above/((1-HID)*CAP);          // how much of the word shows above the pack
@@ -802,44 +830,100 @@ if(RM){
   document.fonts&&document.fonts.ready.then(()=>{layout();cur=-1;onScroll()});
 }
 
-/* "Join Waitlist" jumps straight there instead of fast-forwarding the whole animation */
+const tween=(ms,fn)=>new Promise(res=>{const t0=performance.now();(function f(t){const k=clamp((t-t0)/ms);fn(k);if(k<1)requestAnimationFrame(f);else res()})(t0)});
+const SPRING="cubic-bezier(.3,1.6,.45,1)";
+/* a quick jelly wobble: squash, stretch, settle */
+const jelly=(el,a=1,ms=420)=>{if(!RM&&el.animate)el.animate([{transform:"scale(1)"},{transform:`scale(${1+.05*a},${1-.09*a})`,offset:.28},{transform:`scale(${1-.025*a},${1+.045*a})`,offset:.58},{transform:"scale(1)"}],{duration:ms,easing:"ease-out"})};
+document.addEventListener("touchstart",()=>{},{passive:true});   // lets buttons show their pressed (squished) state on iPhones
+
+/* ---------- the waitlist button: its colour grows over the screen as a circle, then settles into the Join button ---------- */
+const fl=$("#fl"), wlIn=$(".wl-in");
+let tripping=false;
+const jump=y=>{const r=document.documentElement,prev=r.style.scrollBehavior;r.style.scrollBehavior="auto";scrollTo(0,y);r.style.scrollBehavior=prev};
+const wlTop=()=>$("#waitlist").getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hdr"))||64);
+function popIn(trip){wlIn.classList.remove("arm","in","trip");void wlIn.offsetWidth;wlIn.classList.add("in");if(trip)wlIn.classList.add("trip")}
+async function toWaitlist(src){
+  if(tripping)return;
+  const y=wlTop(), title=$("#wl-title");
+  if(RM||!src||src.classList.contains("skip")){jump(y);title.focus({preventScroll:true});return}
+  if(Math.abs(scrollY-y)<60){popIn();title.focus({preventScroll:true});return}   // already there: the form just bounces in again
+  tripping=true;
+  const r=src.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2, r0=r.height/2;
+  const R=Math.hypot(Math.max(cx,innerWidth-cx),Math.max(cy,innerHeight-cy))+140;
+  fl.style.cssText=`display:block;left:${(cx-R).toFixed(1)}px;top:${(cy-R).toFixed(1)}px;width:${(2*R).toFixed(1)}px;height:${(2*R).toFixed(1)}px;transform:scale(${(r0/R).toFixed(4)})`;
+  await tween(430,k=>{fl.style.transform=`scale(${(lerp(r0,R,k*k*(3-2*k))/R).toFixed(4)})`});
+  wlIn.classList.remove("in","trip"); wlIn.classList.add("arm");
+  jump(y);
+  await new Promise(res=>requestAnimationFrame(()=>requestAnimationFrame(res)));
+  const jb=form.querySelector(".btn"), q=jb.getBoundingClientRect(), tx=q.left+q.width/2-cx, ty=q.top+q.height/2-cy, r1=q.height/2;
+  popIn(true);
+  await tween(540,k=>{const e=io(k);fl.style.transform=`translate(${(tx*e).toFixed(1)}px,${(ty*e).toFixed(1)}px) scale(${(lerp(R,r1,e)/R).toFixed(4)})`});
+  fl.style.display="none";
+  tripping=false; title.focus({preventScroll:true});
+}
 document.addEventListener("click",e=>{
   const a=e.target.closest('a[href="#waitlist"]'); if(!a)return;
-  e.preventDefault();
-  const root=document.documentElement, prev=root.style.scrollBehavior;
-  root.style.scrollBehavior="auto";
-  scrollTo(0,$("#waitlist").getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(root).getPropertyValue("--hdr"))||64));
-  root.style.scrollBehavior=prev;
-  if(!RM){const w=$(".wl-in");w.classList.remove("in");void w.offsetWidth;w.classList.add("in")}
-  $("#wl-title").focus({preventScroll:true});
+  e.preventDefault(); toWaitlist(a);
 });
+/* scrolled to the normal way, the waitlist pops in when it comes into view */
+if(!RM&&"IntersectionObserver" in window){
+  wlIn.classList.add("arm");
+  new IntersectionObserver(es=>es.forEach(en=>{
+    if(tripping)return;
+    if(en.intersectionRatio>=.3){if(wlIn.classList.contains("arm"))popIn()}
+    else if(!en.isIntersecting){wlIn.classList.remove("in","trip");wlIn.classList.add("arm")}
+  }),{threshold:[0,.3]}).observe(wlIn);
+}
+
+/* ---------- "Scroll to open": tapping the arrow bubble opens the box and brings out the first pack ---------- */
+let gl=0;
+function glide(to,ms){
+  if(gl)return;
+  const root=document.documentElement, from=scrollY, t0=performance.now(), prev=root.style.scrollBehavior;
+  const end=()=>{cancelAnimationFrame(gl);gl=0;root.style.scrollBehavior=prev;["wheel","touchstart","keydown"].forEach(n=>removeEventListener(n,end))};
+  root.style.scrollBehavior="auto";
+  ["wheel","touchstart","keydown"].forEach(n=>addEventListener(n,end,{passive:true}));
+  (function step(t){const k=clamp((t-t0)/ms);scrollTo(0,from+(to-from)*io(k));if(k<1)gl=requestAnimationFrame(step);else end()})(t0);
+}
+cue.addEventListener("click",()=>glide(story.getBoundingClientRect().top+scrollY+(story.offsetHeight-pin.offsetHeight)*.275,RM?0:1900));
 
 /* ---------- the question: pick a face, the logo finishes itself, the site takes on that colour ---------- */
 {
-const root=document.documentElement, gate=$("#gate"), gateBg=$("#gateBg"), gateLk=$("#gateLk"), gateS=$("#gateS"), heroLk=$("#heroLk"), live=$("#bswLive");
+const root=document.documentElement, gate=$("#gate"), gateBg=$("#gateBg"), gateFl=$("#gateFl"), gateLk=$("#gateLk"), gateS=$("#gateS"), heroLk=$("#heroLk"), live=$("#bswLive");
+const unhold=()=>{gateBg.style.transition="";gateBg.style.backgroundColor="";gateLk.style.color="";gateFl.style.transform="";gateFl.style.opacity="";gate.querySelectorAll(".btn.on").forEach(x=>x.classList.remove("on"))};
 const behind=[$(".hdr"),$("main"),$("footer")];
 const lock=on=>behind.forEach(el=>{if(on)el.setAttribute("inert","");else el.removeAttribute("inert")});
 let busy=false;
 function ask(){               // (re)open the question on a blank white page
   scrollTo({top:0,left:0,behavior:"instant"});   // jump to the top first, before scrolling is locked
-  busy=false; root.classList.remove("guys","gals"); root.classList.add("ask"); document.title=NEUTRAL_TITLE;
-  gate.classList.remove("picked"); gateS.textContent="?"; gateS.classList.add("q");
+  busy=false; root.classList.remove("guys","gals"); root.classList.add("ask"); document.title=NEUTRAL_TITLE; themeColor("#FFFFFF");
+  gate.classList.remove("picked"); unhold(); gateS.textContent="?"; gateS.classList.add("q");
   gateBg.style.opacity=""; gateLk.style.transform=""; lock(true);
   cur=-1; onScroll(); gate.querySelector("button").focus({preventScroll:true});
 }
 function done(){
-  root.classList.remove("ask"); lock(false); busy=false;
+  root.classList.remove("ask"); lock(false); busy=false; unhold();
   layout(); cur=-1; onScroll();
 }
-async function pick(b){
+async function pick(b,btn){
   if(busy)return; busy=true;
   try{localStorage.removeItem("fg-brand")}catch(_){}   // older versions remembered the pick; clear it
   if(location.hash)try{history.replaceState(history.state,"",location.pathname+location.search)}catch(_){}
   const w0=gateLk.getBoundingClientRect().width;
-  applyBrand(b);                                   // colours start fading to black or pink
-  gateS.classList.remove("q"); gateS.textContent=b; gate.classList.add("picked");
+  const grow=!RM&&btn; if(grow){gateBg.style.transition="none";gateBg.style.backgroundColor="#fff";gateLk.style.color="#151515"}   // the question page holds still while the bubble grows over it
+  applyBrand(b);                                   // the site behind takes on black or pink
+  gateS.classList.remove("q"); gateS.textContent=b; if(btn)btn.classList.add("on"); gate.classList.add("picked");
   live.textContent=BR[b].name;
   if(RM){done();return}
+  if(grow){
+    // the picked bubble grows from where it sits into the new page colour; the logo changes colour as the edge passes it
+    const r=btn.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2, r0=r.width/2, lr=gateLk.getBoundingClientRect();
+    const g=gate.getBoundingClientRect(), R=Math.hypot(Math.max(cx-g.left,g.right-cx),Math.max(cy-g.top,g.bottom-cy))+8, dLk=Math.hypot(lr.left+lr.width/2-cx,lr.top+lr.height/2-cy);
+    gateFl.style.cssText=`left:${(cx-g.left-R).toFixed(1)}px;top:${(cy-g.top-R).toFixed(1)}px;width:${(2*R).toFixed(1)}px;height:${(2*R).toFixed(1)}px`;
+    tween(620,k=>{const e=1-Math.pow(1-k,2.6), rr=lerp(r0,R,e);
+      gateFl.style.transform=`scale(${(rr/R).toFixed(4)})`; gateFl.style.backgroundColor=rgb(mix(BR[b].dot,BR[b].page,clamp(e*1.5)));
+      if(rr>=dLk)gateLk.style.color="";}).then(()=>{if(busy)gateBg.style.backgroundColor=rgb(BR[b].page)});
+  }
   // the word snaps into place
   const w1=gateLk.getBoundingClientRect().width, snap="cubic-bezier(.3,1.5,.5,1)";
   gateLk.animate([{transform:`translateX(${((w1-w0)/2).toFixed(1)}px)`},{transform:"none"}],{duration:420,easing:snap});
@@ -851,24 +935,30 @@ async function pick(b){
   const stage=$("#stage");
   stage.animate([{opacity:0,transform:"translateY(28px)"},{opacity:1,transform:"none"}],{duration:800,easing:"cubic-bezier(.2,.8,.2,1)"});
   gateBg.animate([{opacity:1},{opacity:0}],{duration:520,easing:"ease-out",fill:"forwards"});
+  gateFl.animate([{opacity:1},{opacity:0}],{duration:520,easing:"ease-out",fill:"forwards"});
   const mv=gateLk.animate([{transform:"none"},{transform:`translate(${(h.left-a.left).toFixed(1)}px,${(h.top-a.top).toFixed(1)}px)`}],{duration:720,easing:ease,fill:"forwards"});
   await mv.finished.catch(()=>{});
   done();
-  gateBg.getAnimations().forEach(x=>x.cancel()); mv.cancel();
+  gateBg.getAnimations().forEach(x=>x.cancel()); gateFl.getAnimations().forEach(x=>x.cancel()); mv.cancel();
 }
-gate.addEventListener("click",e=>{const btn=e.target.closest("button[data-b]");if(btn)pick(btn.dataset.b)});
+gate.addEventListener("click",e=>{const btn=e.target.closest("button[data-b]");if(btn)pick(btn.dataset.b,btn)});
 $("#again").addEventListener("click",ask);
 $(".logo").addEventListener("click",e=>{e.preventDefault();ask()});
-addEventListener("hashchange",()=>{const h=location.hash.slice(1);if((h==="gals"||h==="guys")&&h!==BRAND&&!root.classList.contains("ask"))applyBrand(h)});
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if((h==="gals"||h==="guys")&&h!==BRAND&&!root.classList.contains("ask")){applyBrand(h);layout();cur=-1;onScroll()}});
 if(root.classList.contains("ask"))lock(true);
 }
 
 /* ---------- waitlist form ---------- */
 const form=$("#wlForm"),msg=$("#wlMsg"),email=$("#wlEmail");
-email.addEventListener("input",()=>email.removeAttribute("aria-invalid"));
+email.addEventListener("input",e=>{
+  email.removeAttribute("aria-invalid");
+  if(!(e.inputType||"").startsWith("delete")&&email.value){email.getAnimations&&email.getAnimations().forEach(a=>a.cancel());jelly(email,.36,260)}   // a tiny jelly wobble with each key
+});
+email.addEventListener("focus",()=>{if(!RM&&email.animate)email.animate([{transform:"scale(.96)"},{transform:"scale(1)"}],{duration:460,easing:SPRING})});
 form.addEventListener("submit",async ev=>{
   ev.preventDefault();
-  if(!email.checkValidity()){email.setAttribute("aria-invalid","true");msg.textContent="Please enter a valid email address.";email.focus();return}
+  if(!email.checkValidity()){email.setAttribute("aria-invalid","true");msg.textContent="Please enter a valid email address.";email.focus();
+    if(!RM&&email.animate)email.animate([0,-7,6,-4,2,0].map(x=>({transform:`translateX(${x}px)`})),{duration:340,easing:"ease-out"});return}
   const btn=form.querySelector("button");btn.disabled=true;
   try{
     const fd=new FormData(form); fd.set("brand",BR[BRAND].name);
@@ -876,6 +966,7 @@ form.addEventListener("submit",async ev=>{
     else if(WAITLIST_URL){const r=await fetch(WAITLIST_URL,{method:"POST",body:fd,headers:{Accept:"application/json"}});if(!r.ok)throw 0}
     else{msg.textContent="This is a preview, so nothing was saved. Signups open on faceguys.com.";btn.disabled=false;return}
     msg.textContent="You're on the list. We'll email you the day we launch.";form.reset();
+    if(!RM&&msg.animate){jelly(btn,1.3,560);msg.animate([{transform:"scale(.7)",opacity:0},{transform:"none",opacity:1}],{duration:480,easing:SPRING})}
   }catch(_){msg.textContent="Something went wrong. Please try again."}
   btn.disabled=false;
 });
