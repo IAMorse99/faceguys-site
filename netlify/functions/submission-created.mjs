@@ -115,6 +115,10 @@ export const handler = async (event) => {
     body: JSON.stringify({ from: b.from, to: [to], subject: SUBJECT, html: html(b), text: text(b) }),
   });
 
+  if (res.status === 409) {                                                   // same person + brand already got it in the last 24 hours
+    console.log(`Already sent today (${b.name}); skipped`);
+    return { statusCode: 200, body: "already sent" };
+  }
   if (!res.ok) {
     console.error("Resend error", res.status, (await res.text()).slice(0, 500));
     return { statusCode: 502, body: "send failed" };
