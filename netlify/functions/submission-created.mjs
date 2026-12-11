@@ -2,8 +2,6 @@
    For the "waitlist" form it sends the welcome email through Resend.
    Needs RESEND_API_KEY in Netlify → Project configuration → Environment variables. */
 
-const SITE = "https://faceguys.com";
-
 const BRANDS = {
   Faceguys: {
     name: "Faceguys", domain: "faceguys.com", from: "Faceguys <hello@faceguys.com>",
@@ -21,7 +19,9 @@ const pill = (b, t) =>
   `<td style="font-family:'Poppins',Helvetica,Arial,sans-serif;font-weight:600;font-size:14px;line-height:1;color:${b.pillInk};background:${b.pill};border-radius:999px;padding:12px 16px;white-space:nowrap;">${t}</td>`;
 const gap = `<td width="8" style="font-size:0;line-height:0;">&nbsp;</td>`;
 
-const html = (b) => `<!DOCTYPE html>
+const html = (b) => {
+  const SITE = `https://${b.domain}`;   // images and fonts load from the brand's own domain (better for inbox filters)
+  return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -76,6 +76,7 @@ const html = (b) => `<!DOCTYPE html>
 </table>
 </body>
 </html>`;
+};
 
 const text = (b) => `You're on the waitlist!
 
