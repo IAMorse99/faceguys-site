@@ -4,20 +4,16 @@
 
 const BRANDS = {
   Faceguys: {
-    name: "Faceguys", domain: "faceguys.com", from: "Faceguys <hello@faceguys.com>",
-    page: "#0A0A0A", mark: "#FFFFFF", ink: "#FFFFFF", ink2: "#D2D2D2", muted: "#9C9C9C", line: "#2A2A2A", pill: "#FFFFFF", pillInk: "#111111",
+    name: "Faceguys", domain: "faceguys.com", from: "Faceguys <hello@faceguys.com>", logo: "logo-faceguys.png", logoW: 254,
+    page: "#0A0A0A", mark: "#FFFFFF", ink: "#FFFFFF", ink2: "#D2D2D2", muted: "#9C9C9C", line: "#2A2A2A",
   },
   Facegals: {
-    name: "Facegals", domain: "facegals.com", from: "Facegals <hello@facegals.com>",
-    page: "#FBE3EA", mark: "#C9245A", ink: "#2B1E22", ink2: "#56424A", muted: "#75606A", line: "#EFC3D0", pill: "#C9245A", pillInk: "#FFFFFF",
+    name: "Facegals", domain: "facegals.com", from: "Facegals <hello@facegals.com>", logo: "logo-facegals.png", logoW: 243,
+    page: "#FBE3EA", mark: "#C9245A", ink: "#2B1E22", ink2: "#56424A", muted: "#75606A", line: "#EFC3D0",
   },
 };
 
 const SUBJECT = "You're on the waitlist!";
-
-const pill = (b, t) =>
-  `<td style="font-family:'Poppins',Helvetica,Arial,sans-serif;font-weight:600;font-size:14px;line-height:1;color:${b.pillInk};background:${b.pill};border-radius:999px;padding:12px 16px;white-space:nowrap;">${t}</td>`;
-const gap = `<td width="8" style="font-size:0;line-height:0;">&nbsp;</td>`;
 
 const html = (b) => {
   const SITE = `https://${b.domain}`;   // images and fonts load from the brand's own domain (better for inbox filters)
@@ -29,7 +25,6 @@ const html = (b) => {
 <meta name="color-scheme" content="light dark">
 <title>${SUBJECT}</title>
 <style>
-  @font-face{font-family:"Archivo Black";src:url(${SITE}/fonts/archivo-black-latin-400-normal.woff2) format("woff2");font-weight:400}
   @font-face{font-family:"Poppins";src:url(${SITE}/fonts/poppins-latin-400-normal.woff2) format("woff2");font-weight:400}
   @font-face{font-family:"Poppins";src:url(${SITE}/fonts/poppins-latin-600-normal.woff2) format("woff2");font-weight:600}
   @font-face{font-family:"Poppins";src:url(${SITE}/fonts/poppins-latin-700-normal.woff2) format("woff2");font-weight:700}
@@ -43,7 +38,9 @@ const html = (b) => {
     <td align="center" style="padding:36px 20px 44px;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:480px;">
         <tr>
-          <td align="center" style="font-family:'Archivo Black','Arial Black',Arial,sans-serif;font-size:34px;line-height:1;letter-spacing:.01em;color:${b.mark};padding-bottom:26px;">${b.name}</td>
+          <td align="center" style="padding-bottom:22px;">
+            <img src="${SITE}/email/${b.logo}" width="${b.logoW}" height="64" alt="${b.name}" style="display:block;margin:0 auto;border:0;width:${b.logoW}px;height:64px;font-family:'Arial Black',Arial,sans-serif;font-size:32px;line-height:64px;color:${b.mark};text-align:center;">
+          </td>
         </tr>
         <tr>
           <td style="padding-bottom:30px;">
@@ -54,12 +51,7 @@ const html = (b) => {
           <td align="center" style="font-family:'Poppins',Helvetica,Arial,sans-serif;font-weight:700;font-size:34px;line-height:1.08;letter-spacing:-.03em;color:${b.ink};padding:0 6px 14px;">You&rsquo;re on the waitlist!</td>
         </tr>
         <tr>
-          <td align="center" style="font-family:'Poppins',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;color:${b.ink2};padding:0 10px 26px;">Thanks for signing up. ${b.name} is a 3&#8209;step skincare routine in under 60&nbsp;seconds.</td>
-        </tr>
-        <tr>
-          <td align="center" style="padding-bottom:28px;">
-            <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>${pill(b, "01 Clean")}${gap}${pill(b, "02 Dry")}${gap}${pill(b, "03 Moisturize")}</tr></table>
-          </td>
+          <td align="center" style="font-family:'Poppins',Helvetica,Arial,sans-serif;font-size:19px;line-height:1.5;color:${b.ink2};padding:0 10px 30px;">3 step skincare routine in&nbsp;under&nbsp;1&nbsp;minute.</td>
         </tr>
         <tr>
           <td align="center" style="font-family:'Poppins',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;color:${b.ink2};padding:0 10px 8px;">We&rsquo;ll email you the day we launch. That&rsquo;s it. No spam.</td>
@@ -80,9 +72,7 @@ const html = (b) => {
 
 const text = (b) => `You're on the waitlist!
 
-Thanks for signing up. ${b.name} is a 3-step skincare routine in under 60 seconds.
-
-01 Clean · 02 Dry · 03 Moisturize
+3 step skincare routine in under 1 minute.
 
 We'll email you the day we launch. That's it. No spam.
 
