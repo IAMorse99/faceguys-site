@@ -5,7 +5,8 @@
 <script>/* facegals.com/privacy (or ?b=gals) is pink, everything else is black */
 document.documentElement.className=/(^|\.)facegals\.com$/i.test(location.hostname)||/[?&]b=gals\b/.test(location.search)?"gals":"guys"</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy</title>
+<title>Privacy policy</title>
+<meta name="description" content="What Faceguys and Facegals collect, why, and how to have it deleted.">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" href="/apple-touch-icon.png">
 <style>
@@ -22,8 +23,7 @@ body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align
 .logo i:last-child{width:var(--sw);--m:var(--sfx)}
 h1{font-size:clamp(2.1rem,6vw,3rem);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
 p{color:var(--ink-2);max-width:36ch;margin-top:18px;text-wrap:pretty}
-p.long{max-width:52ch}
-p a{color:var(--ink)}
+p a,li a{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;height:56px;padding:0 32px;margin-top:36px;border-radius:999px;background:var(--btn);color:var(--btn-ink);font-weight:600;font-size:1.02rem;text-decoration:none;transition:transform .2s cubic-bezier(.3,1.55,.45,1)}
 .btn:active{transform:scale(.93)}
 main{display:flex;flex-direction:column;align-items:center}
@@ -31,14 +31,88 @@ main>*{animation:pop .6s cubic-bezier(.3,1.55,.45,1) backwards}
 main>:nth-child(2){animation-delay:.08s}main>:nth-child(3){animation-delay:.16s}main>:nth-child(4){animation-delay:.24s}main>:nth-child(5){animation-delay:.32s}
 @keyframes pop{from{opacity:0;transform:translateY(22px) scale(.86)}}
 @media (prefers-reduced-motion:reduce){main>*{animation:none}}
+/* a page to read: starts at the top, left-aligned */
+body{justify-content:flex-start;padding-top:clamp(40px,8vh,80px);text-align:left}
+main{max-width:640px;width:100%;align-items:stretch}
+.logo{justify-content:center;font-size:clamp(1.8rem,7vw,2.4rem);margin-bottom:40px}
+h1{text-align:center}
+h2{font-size:1.25rem;line-height:1.3;letter-spacing:-.01em;margin-top:36px}
+p,li{color:var(--ink-2);max-width:none;font-size:1rem}
+h2+p,h2+ul{margin-top:8px}
+ul{margin-top:8px;padding-left:1.2em}
+li{margin-top:6px}
+li b{color:var(--ink);font-weight:600}
+.upd{text-align:center;margin-top:12px;font-size:.92rem}
+.btn{align-self:center}
+main>*{animation:none}
 </style>
 </head>
 <body>
 <main>
   <div class="logo" aria-hidden="true"><i></i><i></i></div>
-  <h1>Privacy</h1>
-  <p class="long">If you join the waitlist, we collect your email and use it to tell you when we launch. If you pre-order, payments are processed by Stripe, and we get your name, email and shipping address so we can send your order. We never see your full card number. Our email provider processes it on our behalf. We never sell it. You can unsubscribe or ask us to delete it at any time. This site uses no tracking cookies or analytics.</p>
-  <p class="long">Questions? Email <a href="mailto:hello@faceguys.com">hello@faceguys.com</a>.</p>
+  <h1>Privacy policy</h1>
+  <p class="upd">Last updated December 22, 2026</p>
+
+  <p>This covers the Faceguys and Facegals website (faceguys.com and facegals.com), our waitlist and our pre-orders. The short version: we collect what we need to email you and ship your order, and we don’t sell it.</p>
+
+  <h2>What we collect</h2>
+  <ul>
+    <li><b>Waitlist:</b> your email address, whether you picked guy or gal face, and when you signed up.</li>
+    <li><b>Pre-orders:</b> your name, email, shipping and billing address, what you ordered, how much you paid and any refund.</li>
+    <li><b>Card details:</b> you give these to Stripe, not to us. We never see your full card number.</li>
+    <li><b>Messages:</b> anything you send us by email.</li>
+    <li><b>Basic visit records:</b> like most websites, the company that hosts our site may log things like your IP address and browser type to keep it running and secure.</li>
+  </ul>
+
+  <h2>How we use it</h2>
+  <ul>
+    <li>To confirm your waitlist spot and tell you when we launch.</li>
+    <li>To take your deposit, ship your order, send order updates and handle refunds.</li>
+    <li>To answer you when you write to us.</li>
+    <li>To prevent fraud, keep the site working and meet legal, tax and accounting rules.</li>
+  </ul>
+
+  <h2>Who we share it with</h2>
+  <p>We don’t sell your information, and we don’t share it with anyone for advertising. We share it only with companies that help us run things, and only what they need:</p>
+  <ul>
+    <li><b>Stripe</b> processes payments and refunds and sends receipts. Stripe also handles your information under its own <a href="https://stripe.com/privacy">privacy policy</a>.</li>
+    <li><b>Netlify</b> hosts our site and stores waitlist signups.</li>
+    <li><b>Resend</b> sends our emails.</li>
+    <li><b>Shipping companies</b> get your name and address when your order ships.</li>
+  </ul>
+  <p>We may also share information if the law requires it, to protect people or stop fraud, or if the business is sold or merged. In that case this policy would still apply to what you already gave us.</p>
+
+  <h2>Cookies and tracking</h2>
+  <p>Our home page and pre-order pages don’t use tracking cookies, ads or analytics. Because we don’t track you across other websites, nothing changes if your browser sends a “Do Not Track” signal. Stripe’s checkout page may use its own cookies, for example to prevent fraud.</p>
+
+  <h2>How long we keep it</h2>
+  <p>We keep waitlist emails until you ask us to remove yours or we no longer need the list. We keep order records for as long as we need them for your order, refunds, and tax and legal rules.</p>
+
+  <h2>Your choices</h2>
+  <p>Wherever you live, you can ask us to:</p>
+  <ul>
+    <li>show you the information we have about you</li>
+    <li>correct it</li>
+    <li>delete it</li>
+    <li>stop emailing you about launches</li>
+  </ul>
+  <p>Email <a href="mailto:hello@faceguys.com">hello@faceguys.com</a> from the address you used with us, so we know it’s you. We may need to keep some order records if the law requires it, and we’ll still send emails about an open order. We won’t treat you differently for asking.</p>
+
+  <h2>Keeping it safe</h2>
+  <p>Our site uses an encrypted connection, and payments go through Stripe. No website can promise perfect security. If a breach affects your information, we’ll tell you as the law requires.</p>
+
+  <h2>Children</h2>
+  <p>Our site isn’t meant for children under 13, and we don’t knowingly collect their information. If you think a child has given us theirs, email us and we’ll delete it.</p>
+
+  <h2>Where it’s handled</h2>
+  <p>We ship within the United States, and your information is handled there. The companies above may also process it in other countries.</p>
+
+  <h2>Changes</h2>
+  <p>If we change this policy, we’ll post the new version here and update the date at the top. If it’s a big change, we’ll email the people it affects.</p>
+
+  <h2>Contact</h2>
+  <p>Questions or requests: <a href="mailto:hello@faceguys.com">hello@faceguys.com</a></p>
+  <!-- TO ADD: legal business name and postal address (Isaac to confirm) -->
   <a class="btn" href="/">Back to the site</a>
 </main>
 </body>

@@ -470,8 +470,7 @@ html:not(.js) .story{height:auto}
     <div class="f-links">
       <button class="again" id="again" type="button">Guy face or gal face?</button>
       <a class="mail" href="mailto:hello@faceguys.com">hello@faceguys.com</a>
-      <!-- DRAFT privacy text: have this reviewed before launch (add business name, postal address and effective date). -->
-      <details><summary>Privacy</summary><p>If you join the waitlist, we collect your email and use it to tell you when we launch. If you pre-order, payments are processed by Stripe, and we get your name, email and shipping address so we can send your order. We never see your full card number. Our email provider processes it on our behalf. We never sell it. You can unsubscribe or ask us to delete it at any time. This site uses no tracking cookies or analytics.</p></details>
+      <a class="pv" href="/privacy">Privacy</a>
     </div>
   </div>
 </footer>
@@ -540,6 +539,7 @@ function applyBrand(b){
   BRAND=b; const cl=document.documentElement.classList; cl.toggle("gals",b==="gals"); cl.toggle("guys",b==="guys");
   $$(".bn").forEach(e=>e.textContent=BR[b].name); $$(".bs").forEach(e=>e.dataset.b=b);
   $$(".mail").forEach(a=>{a.href="mailto:"+BR[b].mail;a.textContent=BR[b].mail});
+  $(".pv").href="/privacy"+(b==="gals"?"?b=gals":"");
   $("#poBtn").href=BR[b].pay;   // each brand has its own Stripe payment link
   $(".logo").setAttribute("aria-label",BR[b].name+": ask me again");
   document.title=BR[b].name+": coming soon"; themeColor(rgb(BR[b].page));
