@@ -246,19 +246,30 @@ html.gals .pk .t{font-size:calc(var(--pu)*2.7)}
 /* ---------- Waitlist ---------- */
 .wl{padding:clamp(72px,9vw,112px) 24px;text-align:center;background:var(--page);scroll-margin-top:var(--hdr);min-height:calc(100vh - var(--hdr) - 110px);min-height:calc(100svh - var(--hdr) - 110px);display:flex;flex-direction:column;justify-content:center}
 .wl-in{width:100%;max-width:620px;margin:0 auto}
-.wl-in.arm h2,.wl-in.arm #wlEmail,.wl-in.arm form .btn{opacity:0}
-.wl-in.in h2,.wl-in.in #wlEmail,.wl-in.in form .btn{animation:pop .6s cubic-bezier(.3,1.55,.45,1) backwards}
-.wl-in.in #wlEmail{animation-delay:.08s}
-.wl-in.in form .btn{animation-delay:.16s}
+.wl-in.arm h2,.wl-in.arm .po-btn,.wl-in.arm .po-note,.wl-in.arm .wl-t,.wl-in.arm form{opacity:0}
+.wl-in.in h2,.wl-in.in .po-btn,.wl-in.in .po-note,.wl-in.in .wl-t,.wl-in.in form{animation:pop .6s cubic-bezier(.3,1.55,.45,1) backwards}
+.wl-in.in .po-btn{animation-delay:.08s}
+.wl-in.in .po-note{animation-delay:.16s}
+.wl-in.in .wl-t{animation-delay:.24s}
+.wl-in.in form{animation-delay:.3s}
 .wl-in.in.trip h2{animation-delay:.14s}
-.wl-in.in.trip #wlEmail{animation-delay:.24s}
-.wl-in.in.trip form .btn{animation-delay:.44s}
+.wl-in.in.trip .po-btn{animation-delay:.44s}
+.wl-in.in.trip .po-note{animation-delay:.5s}
+.wl-in.in.trip .wl-t{animation-delay:.56s}
+.wl-in.in.trip form{animation-delay:.62s}
 @keyframes pop{from{opacity:0;transform:translateY(22px) scale(.86)}}
 .wl h2{font-size:clamp(1.9rem,3.1vw,2.75rem);font-weight:700;letter-spacing:-.03em;line-height:1.08;outline:none;text-wrap:balance;max-width:18ch;margin:0 auto}
 .wl .lead{font-size:1.1rem;color:var(--ink-2);margin:18px auto 0;max-width:34ch;text-wrap:pretty}
 .wl form{display:flex;gap:10px;margin:30px auto 0;max-width:500px}
 .wl input{flex:1;min-width:0;font:inherit;font-size:1rem;height:56px;padding:0 24px;border:1.5px solid var(--field);border-radius:999px;background:var(--input,#fff);color:var(--ink)}
 .wl .btn{height:56px;padding:0 32px}
+.wl .po-btn{height:68px;padding:0 48px;font-size:1.2rem;margin-top:28px}
+.po-note{font-size:1rem;color:var(--ink-2);margin:18px auto 0;max-width:36ch;text-wrap:balance}
+.wl-t{font-size:1.05rem;font-weight:600;margin-top:clamp(52px,8vh,76px);scroll-margin-top:calc(var(--hdr) + 24px)}
+.wl .wl-t+form{margin-top:16px}
+/* the waitlist is the quieter choice, so its button is an outline */
+.wl form .btn{background:none;color:var(--ink);border:1.5px solid var(--field)}
+@media (hover:hover){.wl form .btn:hover{border-color:var(--ink)}}
 .wl input:focus{outline:3px solid var(--accent);outline-offset:2px;border-color:var(--ink)}
 .wl input[aria-invalid="true"]{border-color:#B3261E}
 .wl .fine{font-size:.82rem;color:var(--muted);margin-top:14px}
@@ -319,7 +330,7 @@ html:not(.js) .gate{display:none}
 .again:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.lk-s.q,.gate-b .btn,.cue i{animation:none}}
 
-/* the waitlist button's colour grows over the screen as a circle, then settles into the Join button */
+/* the pre-order button's colour grows over the screen as a circle, then settles into the Pre-order button */
 .fl{position:fixed;left:0;top:0;z-index:70;border-radius:50%;background:var(--btn);pointer-events:none;display:none;will-change:transform}
 
 /* ---------- Phones / tall screens: words on top, box underneath ---------- */
@@ -371,7 +382,7 @@ html:not(.js) .story{height:auto}
 </style>
 </head>
 <body>
-<a class="skip" href="#waitlist">Skip to the waitlist</a>
+<a class="skip" href="#preorder">Skip to pre-order</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
   <mask id="fm-l" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="130"><rect x="-20" y="-20" width="140" height="130" fill="#fff"/><ellipse cx="20" cy="64" rx="13.5" ry="18" transform="rotate(32 20 64)" fill="#000"/></mask>
@@ -380,7 +391,7 @@ html:not(.js) .story{height:auto}
 </defs></svg>
 <header class="hdr">
   <a class="logo" href="#top" aria-label="Faceguys, back to top"><i class="lg lg-face" aria-hidden="true"></i><i class="lk-s bs" data-b="guys" aria-hidden="true"></i><span class="sr-only bn">Faceguys</span></a>
-  <a class="btn btn-sm" href="#waitlist">Join the waitlist</a>
+  <a class="btn btn-sm" href="#preorder">Pre-order</a>
 </header>
 <div class="gate" id="gate" role="group" aria-labelledby="gateQ">
   <div class="gate-bg" id="gateBg"></div>
@@ -435,9 +446,12 @@ html:not(.js) .story{height:auto}
     </div>
   </section>
 
-  <section class="wl" id="waitlist" aria-labelledby="wl-title">
+  <section class="wl" id="preorder" aria-labelledby="po-title">
     <div class="wl-in">
-      <h2 id="wl-title" tabindex="-1">Join the waitlist.</h2>
+      <h2 id="po-title" tabindex="-1">Pre-order.</h2>
+      <a class="btn po-btn" id="poBtn" href="https://buy.stripe.com/6oU14p0n3g8HedjaoXcfK00">Pre-order for $5</a>
+      <p class="po-note">Refundable $5 deposit. Ships by May 2027. Full refund any time before shipping.</p>
+      <h3 class="wl-t" id="waitlist">Not ready? Join the waitlist.</h3>
       <form id="wlForm" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="company" novalidate>
         <input type="hidden" name="form-name" value="waitlist"><input type="hidden" name="brand" value="Faceguys">
         <p hidden><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
@@ -457,7 +471,7 @@ html:not(.js) .story{height:auto}
       <button class="again" id="again" type="button">Guy face or gal face?</button>
       <a class="mail" href="mailto:hello@faceguys.com">hello@faceguys.com</a>
       <!-- DRAFT privacy text: have this reviewed before launch (add business name, postal address and effective date). -->
-      <details><summary>Privacy</summary><p>We only collect the email you give us to join the waitlist, and use it to tell you when we launch. Our email provider processes it on our behalf. We never sell it. You can unsubscribe or ask us to delete it at any time. Purchases happen on Amazon and are covered by Amazon's privacy notice. This site uses no tracking cookies or analytics.</p></details>
+      <details><summary>Privacy</summary><p>If you join the waitlist, we collect your email and use it to tell you when we launch. If you pre-order, payments are processed by Stripe, and we get your name, email and shipping address so we can send your order. We never see your full card number. Our email provider processes it on our behalf. We never sell it. You can unsubscribe or ask us to delete it at any time. This site uses no tracking cookies or analytics.</p></details>
     </div>
   </div>
 </footer>
@@ -519,13 +533,14 @@ const tpk=[...box2.querySelectorAll(".pk")], tgloss=tpk.map(k=>k.querySelector("
 const CRIMP=crimp(); [...box.querySelectorAll(".pk .bd,.pkb"),...box2.querySelectorAll(".pk .bd")].forEach(p=>{p.style.clipPath=CRIMP;p.style.webkitClipPath=CRIMP});
 
 /* ---------- brand (faceguys / facegals) ---------- */
-const BR={guys:{name:"Faceguys",mail:"hello@faceguys.com",page:[10,10,10],dot:[17,17,17]},gals:{name:"Facegals",mail:"hello@facegals.com",page:[251,227,234],dot:[201,36,90]}};
+const BR={guys:{name:"Faceguys",mail:"hello@faceguys.com",pay:"https://buy.stripe.com/6oU14p0n3g8HedjaoXcfK00",page:[10,10,10],dot:[17,17,17]},gals:{name:"Facegals",mail:"hello@facegals.com",pay:"https://buy.stripe.com/aFabJ37Pv6y71qxgNlcfK01",page:[251,227,234],dot:[201,36,90]}};
 const rgb=c=>`rgb(${c.map(v=>Math.round(v)).join(",")})`, themeColor=c=>{const m=document.getElementById("themeColor");if(m)m.content=c};
 let BRAND=document.documentElement.classList.contains("gals")?"gals":"guys";
 function applyBrand(b){
   BRAND=b; const cl=document.documentElement.classList; cl.toggle("gals",b==="gals"); cl.toggle("guys",b==="guys");
   $$(".bn").forEach(e=>e.textContent=BR[b].name); $$(".bs").forEach(e=>e.dataset.b=b);
   $$(".mail").forEach(a=>{a.href="mailto:"+BR[b].mail;a.textContent=BR[b].mail});
+  $("#poBtn").href=BR[b].pay;   // each brand has its own Stripe payment link
   $(".logo").setAttribute("aria-label",BR[b].name+": ask me again");
   document.title=BR[b].name+": coming soon"; themeColor(rgb(BR[b].page));
 }
@@ -844,15 +859,15 @@ const SPRING="cubic-bezier(.3,1.6,.45,1)";
 const jelly=(el,a=1,ms=420)=>{if(!RM&&el.animate)el.animate([{transform:"scale(1)"},{transform:`scale(${1+.05*a},${1-.09*a})`,offset:.28},{transform:`scale(${1-.025*a},${1+.045*a})`,offset:.58},{transform:"scale(1)"}],{duration:ms,easing:"ease-out"})};
 document.addEventListener("touchstart",()=>{},{passive:true});   // lets buttons show their pressed (squished) state on iPhones
 
-/* ---------- the waitlist button: its colour grows over the screen as a circle, then settles into the Join button ---------- */
+/* ---------- the pre-order button: its colour grows over the screen as a circle, then settles into the Pre-order button ---------- */
 const fl=$("#fl"), wlIn=$(".wl-in");
 let tripping=false;
 const jump=y=>{const r=document.documentElement,prev=r.style.scrollBehavior;r.style.scrollBehavior="auto";scrollTo(0,y);r.style.scrollBehavior=prev};
-const wlTop=()=>$("#waitlist").getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hdr"))||64);
+const wlTop=()=>$("#preorder").getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hdr"))||64);
 function popIn(trip){wlIn.classList.remove("arm","in","trip");void wlIn.offsetWidth;wlIn.classList.add("in");if(trip)wlIn.classList.add("trip")}
 async function toWaitlist(src){
   if(tripping)return;
-  const y=wlTop(), title=$("#wl-title");
+  const y=wlTop(), title=$("#po-title");
   if(RM||!src||src.classList.contains("skip")){jump(y);title.focus({preventScroll:true});return}
   if(Math.abs(scrollY-y)<60){popIn();title.focus({preventScroll:true});return}   // already there: the form just bounces in again
   tripping=true;
@@ -863,14 +878,14 @@ async function toWaitlist(src){
   wlIn.classList.remove("in","trip"); wlIn.classList.add("arm");
   jump(y);
   await new Promise(res=>requestAnimationFrame(()=>requestAnimationFrame(res)));
-  const jb=form.querySelector(".btn"), q=jb.getBoundingClientRect(), tx=q.left+q.width/2-cx, ty=q.top+q.height/2-cy, r1=q.height/2;
+  const jb=$("#poBtn"), q=jb.getBoundingClientRect(), tx=q.left+q.width/2-cx, ty=q.top+q.height/2-cy, r1=q.height/2;
   popIn(true);
   await tween(540,k=>{const e=io(k);fl.style.transform=`translate(${(tx*e).toFixed(1)}px,${(ty*e).toFixed(1)}px) scale(${(lerp(R,r1,e)/R).toFixed(4)})`});
   fl.style.display="none";
   tripping=false; title.focus({preventScroll:true});
 }
 document.addEventListener("click",e=>{
-  const a=e.target.closest('a[href="#waitlist"]'); if(!a)return;
+  const a=e.target.closest('a[href="#preorder"]'); if(!a)return;
   e.preventDefault(); toWaitlist(a);
 });
 /* scrolled to the normal way, the waitlist pops in when it comes into view */

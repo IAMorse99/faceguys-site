@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>/* facegals.com/thanks (or ?b=gals) is pink, everything else is black */
+document.documentElement.className=/(^|\.)facegals\.com$/i.test(location.hostname)||/[?&]b=gals\b/.test(location.search)?"gals":"guys"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thanks for your pre-order</title>
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Poppins";src:url(/fonts/poppins-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Poppins";src:url(/fonts/poppins-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Poppins";src:url(/fonts/poppins-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--page:#0A0A0A;--ink:#fff;--ink-2:#D2D2D2;--logo:#fff;--btn:#fff;--btn-ink:#111;--sfx:url(/logo/guys.png);--sw:2.5456em}
+html.gals{--page:#FBE3EA;--ink:#2B1E22;--ink-2:#56424A;--logo:#E8749C;--btn:#C9245A;--btn-ink:#fff;--sfx:url(/logo/gals.png);--sw:2.2610em}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 24px;text-align:center;background:var(--page);color:var(--ink);font:400 1.1rem/1.55 "Poppins",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.logo{display:flex;font-size:clamp(2.2rem,9vw,3.2rem);margin-bottom:44px}
+.logo i{display:block;height:.9487em;background:var(--logo);-webkit-mask:var(--m) 0 0/100% 100% no-repeat;mask:var(--m) 0 0/100% 100% no-repeat}
+.logo i:first-child{width:2.6214em;--m:url(/logo/face.png)}
+.logo i:last-child{width:var(--sw);--m:var(--sfx)}
+h1{font-size:clamp(2.1rem,6vw,3rem);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
+p{color:var(--ink-2);max-width:36ch;margin-top:18px;text-wrap:pretty}
+p a{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;height:56px;padding:0 32px;margin-top:36px;border-radius:999px;background:var(--btn);color:var(--btn-ink);font-weight:600;font-size:1.02rem;text-decoration:none;transition:transform .2s cubic-bezier(.3,1.55,.45,1)}
+.btn:active{transform:scale(.93)}
+main{display:flex;flex-direction:column;align-items:center}
+main>*{animation:pop .6s cubic-bezier(.3,1.55,.45,1) backwards}
+main>:nth-child(2){animation-delay:.08s}main>:nth-child(3){animation-delay:.16s}main>:nth-child(4){animation-delay:.24s}main>:nth-child(5){animation-delay:.32s}
+@keyframes pop{from{opacity:0;transform:translateY(22px) scale(.86)}}
+@media (prefers-reduced-motion:reduce){main>*{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="logo" aria-hidden="true"><i></i><i></i></div>
+  <h1>Thanks. Your deposit is in.</h1>
+  <p>We’ve emailed your receipt. We’ll write to you before your order ships, by May 2027.</p>
+  <p>Want your deposit back? Email <a href="mailto:hello@faceguys.com">hello@faceguys.com</a> any time before shipping.</p>
+  <a class="btn" href="/">Back to the site</a>
+</main>
+</body>
+</html>
