@@ -6,6 +6,7 @@
 
 # Where Stripe sends people after they pay (must stay above the creator-page rules)
 /thanks       /thanks.html  200
+/privacy      /privacy.html 200
 
 # Creator pages (faceguys.com/name, facegals.com/name) live in their own Netlify projects.
 # Anything that isn't a file of this site is passed through to them, as before.
