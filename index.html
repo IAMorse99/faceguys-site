@@ -25,6 +25,8 @@
 <link rel="preload" href="fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="logo/face.png" as="image">
 <link rel="preload" href="logo/q.png" as="image">
+<link rel="preload" href="tex/wrinkle.png" as="image">
+<link rel="preload" href="tex/grain.png" as="image">
 <style>
 @font-face{font-family:"Poppins";src:url(fonts/poppins-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Poppins";src:url(fonts/poppins-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -46,9 +48,9 @@
   /* the packets: matte foil sachets */
   /* the wipe packs: white matte foil, black print (same for Faceguys and Facegals) */
   --pk:#F3F5F8; --seal:#EBEEF3; --ridge:rgba(255,255,255,.75); --rib-dk:rgba(0,0,0,.075); --on-pk:#141414; --pk-back:#C9C9C5;
-  --wrinkle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130' preserveAspectRatio='none'%3E%3Cfilter id='w' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.022 .011' numOctaves='1' seed='7'/%3E%3C/filter%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.022 .011' numOctaves='1' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .14 0 0 0 -.07'/%3E%3C/filter%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.022 .011' numOctaves='1' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.2 0 0 0 .1'/%3E%3C/filter%3E%3Crect width='100' height='130' filter='url(%23l)'/%3E%3Crect width='100' height='130' filter='url(%23d)'/%3E%3C/svg%3E");
+  --wrinkle:url(tex/wrinkle.png);
   --shade:rgba(0,0,0,.55);
-  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 -.03'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain:url(tex/grain.png);
   --field:rgba(21,21,21,.5);
   --hdr:84px; --fx:var(--accent); --fxw:2.2px;
 }
@@ -242,6 +244,29 @@ html.gals .pk .t{font-size:calc(var(--pu)*2.7)}
 /* face icon */
 .fc{display:block;fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .fc .hd{fill:none}
+
+/* ---------- Pre-order sheet: Stripe's form on our own page ---------- */
+.po{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55)}
+.po.on{display:flex;animation:poBg .25s ease-out}
+.po-s{width:100%;max-width:560px;height:94vh;height:94dvh;display:flex;flex-direction:column;background:#fff;border-radius:30px 30px 0 0;overflow:hidden;animation:poUp .45s cubic-bezier(.2,.9,.25,1)}
+.po-h{flex:none;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 24px;background:var(--page);color:var(--ink);font-size:1.7rem}
+.po-lg{display:flex;align-items:center;color:#fff}
+html.gals .po-lg{color:#E8749C}
+.po-x{width:46px;height:46px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .3s cubic-bezier(.3,1.8,.4,1);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.po-x:active{transform:scale(.88)}
+.po-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.po-b{position:relative;flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:20px 0 calc(24px + env(safe-area-inset-bottom))}
+.po-w{position:absolute;left:0;right:0;top:120px;display:flex;justify-content:center;gap:9px}
+.po-w i{width:13px;height:13px;border-radius:50%;background:var(--dot,#0A0A0A);animation:poDot .9s ease-in-out infinite alternate}
+html.gals .po-w{--dot:#C9245A}
+.po-w i:nth-child(2){animation-delay:.18s}.po-w i:nth-child(3){animation-delay:.36s}
+.po.ready .po-w{display:none}
+html.po-open{overflow:hidden}
+@media (min-width:700px){.po{align-items:center;padding:24px}.po-s{height:auto;max-height:calc(100vh - 48px);min-height:min(620px,calc(100vh - 48px));border-radius:32px}}
+@keyframes poBg{from{opacity:0}}
+@keyframes poUp{from{transform:translateY(60px);opacity:0}}
+@keyframes poDot{to{transform:translateY(-9px)}}
+@media (prefers-reduced-motion:reduce){.po.on,.po-s,.po-w i{animation:none}}
 
 /* ---------- Waitlist ---------- */
 .wl{padding:clamp(72px,9vw,112px) 24px;text-align:center;background:var(--page);scroll-margin-top:var(--hdr);min-height:calc(100vh - var(--hdr) - 110px);min-height:calc(100svh - var(--hdr) - 110px);display:flex;flex-direction:column;justify-content:center}
@@ -476,6 +501,14 @@ html:not(.js) .story{height:auto}
 </footer>
 
 
+<div class="po" id="po" role="dialog" aria-modal="true" aria-label="Pre-order">
+  <div class="po-s">
+    <div class="po-h"><span class="po-lg" aria-hidden="true"><i class="lg lg-face"></i><i class="lk-s bs" data-b="guys"></i></span>
+      <button class="po-x" id="poX" type="button" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17"/></svg></button></div>
+    <div class="po-b"><div class="po-w" role="status" aria-label="Loading"><i></i><i></i><i></i></div><div id="poPay"></div></div>
+  </div>
+</div>
+
 <script>
 {
 /* =====================================================================
@@ -607,45 +640,49 @@ function camera(p){
   };
 }
 function showPanel(el,a){
-  el.style.opacity=a.toFixed(3);
-  el.style.transform=a<1?`translate3d(0,${((1-a)*16).toFixed(1)}px,0)`:"";
-  const on=a>.5; el.style.pointerEvents=on?"auto":"none";
-  el.querySelectorAll("a").forEach(x=>x.tabIndex=on?0:-1);
+  put(el,"opacity",a.toFixed(3));
+  put(el,"transform",`translate3d(0,${((1-a)*16).toFixed(1)}px,0)`);
+  put(el,"pointerEvents",a>.5?"auto":"none");
 }
+/* write a style only when it really changed, so nothing is redrawn for no reason */
+const seen=new WeakMap();
+const put=(el,k,v)=>{let m=seen.get(el);if(!m)seen.set(el,m={});if(m[k]!==v){m[k]=v;el.style[k]=v}};
 let idle=0, idleAmp=0, idleT0=0, idleDone=false;
 function render(p){
   const c=camera(p);
   // intro: a smaller box under the words; it grows into the middle as the words leave
   const g=io(seg(p,.03,.15)); SC.s=lerp(sH,1,g); SC.dy=lerp(dyH,0,g)+endShift*io(seg(p,END-.01,END+.05)); SC.dx=lerp(dxH,0,g);
-  scene.style.transform=scene2.style.transform=`translate3d(${SC.dx.toFixed(2)}px,${SC.dy.toFixed(2)}px,0) scale(${SC.s.toFixed(4)})`;
+  {const t=`translate3d(${SC.dx.toFixed(2)}px,${SC.dy.toFixed(2)}px,0) scale(${SC.s.toFixed(4)})`;put(scene,"transform",t);put(scene2,"transform",t)}
   CAM=c;
-  const sway=idle?Math.sin(idle/1500)*1.6*idleAmp:0, bob=idle?Math.sin(idle/1150)*.6*idleAmp:0;
-  box.style.transform=box2.style.transform=`translate3d(0,${((c.y+bob)*u).toFixed(2)}px,0) rotateX(${c.tilt.toFixed(2)}deg) rotateY(${(c.yaw+sway).toFixed(2)}deg)`;
+  const calm=1-ss(seg(p,0,.035));                 // the idle sway melts away as you start to scroll
+  const sway=idle?Math.sin(idle/1500)*1.6*idleAmp*calm:0, bob=idle?Math.sin(idle/1150)*.6*idleAmp*calm:0;
+  {const t=`translate3d(0,${((c.y+bob)*u).toFixed(2)}px,0) rotateX(${c.tilt.toFixed(2)}deg) rotateY(${(c.yaw+sway).toFixed(2)}deg)`;put(box,"transform",t);put(box2,"transform",t)}
   let minOpen=1;
   lids.forEach((l,i)=>{
     const a=io(seg(p,.012+.03*i,.095+.03*i)); minOpen=Math.min(minOpen,a);
     const lx=[-33.25,0,33.25][i], up=i===1?.3:0;
-    l.style.transform=`translate3d(${(lx*u).toFixed(2)}px,${((-11-up)*u).toFixed(2)}px,${((-21+up)*u).toFixed(2)}px) rotateX(${lerp(90,186,a).toFixed(2)}deg)`;
-    tabs[i].style.transform=`translateY(${(.35*u).toFixed(2)}px) rotateX(${lerp(-90,0,a).toFixed(1)}deg) scaleY(${lerp(.38,1,a).toFixed(3)})`;
+    put(l,"transform",`translate3d(${(lx*u).toFixed(2)}px,${((-11-up)*u).toFixed(2)}px,${((-21+up)*u).toFixed(2)}px) rotateX(${lerp(90,186,a).toFixed(2)}deg)`);
+    put(tabs[i],"transform",`translateY(${(.35*u).toFixed(2)}px) rotateX(${lerp(-90,0,a).toFixed(1)}deg) scaleY(${lerp(.38,1,a).toFixed(3)})`);
   });
-  lb.style.opacity=minOpen>.97?1:0;
+  put(lb,"opacity",minOpen>.97?"1":"0");
   pks.forEach((k,i)=>{
     const P=packetPose(i,p), s0=P0+i*PL+.01;
-    k.style.transform=T(P);
-    gloss[i].style.transform=tgloss[i].style.transform=`translateX(${(-14+P[4]*2.2-(P[3]-30)*.25).toFixed(1)}%)`;
+    put(k,"transform",T(P));
+    {const t=`translateX(${(Math.round((-14+P[4]*2.2-(P[3]-30)*.25)*2)/2).toFixed(1)}%)`;put(gloss[i],"transform",t);put(tgloss[i],"transform",t)}
     // the big step word comes in behind the pack as it reaches the middle
     const f=RM?0:featAmt(i,p), w=ss(seg(f,.3,.95));
     const out=f>0;                                // clear of the rim: hand over to the copy on the top layer
-    k.style.visibility=pkb[i].style.visibility=out?"hidden":"";
-    tpk[i].style.display=out?"block":"none";
-    if(out){tpk[i].style.transform=T(P,"",PKT); tsh[i].style.opacity=(.6*f).toFixed(3);}   // soft shadow so the white pack reads against the white box
-    bigW[i].style.opacity=w.toFixed(3); bigW[i].style.transform=`translate3d(-50%,${((1-w)*.12).toFixed(3)}em,0) scale(${(.94+.06*w).toFixed(4)})`;
-    stkPrint[i].style.opacity=(seg(p,s0+.01,s0+.03)*(1-seg(p,s0+.235,s0+.255))).toFixed(3);
-    pkb[i].style.transform=T(P,` translateZ(${(-.45*u*PK).toFixed(2)}px)`);
+    put(k,"visibility",out?"hidden":"");put(pkb[i],"visibility",out?"hidden":"");
+    const soon=!out&&!RM&&p>s0-.05&&p<s0+.085;       // drawn (invisibly) a moment early, so it never hitches as it comes out
+    put(tpk[i],"display",out||soon?"block":"none"); put(tpk[i],"opacity",soon?".001":"1");
+    if(out||soon){put(tpk[i],"transform",T(soon?LIFT(i):P,"",PKT)); put(tsh[i],"opacity",(.6*f).toFixed(3));}   // soft shadow so the white pack reads against the white box
+    put(bigW[i],"opacity",w.toFixed(3)); put(bigW[i],"transform",`translate3d(-50%,${((1-w)*.12).toFixed(3)}em,0) scale(${(.94+.06*w).toFixed(4)})`);
+    put(stkPrint[i],"opacity",(seg(p,s0+.01,s0+.03)*(1-seg(p,s0+.235,s0+.255))).toFixed(3));
+    put(pkb[i],"transform",T(P,` translateZ(${(-.45*u*PK).toFixed(2)}px)`));
     // soft shadow cast on the open lids behind a lifted packet
     const lift=clamp((P[2]-3)/25), sy=clamp(P[1]+33,-33,-20), sz=-21-(-11-sy)*.105+.7;
-    const sh=pkShadow[i]; sh.style.opacity=(lift*.85).toFixed(3);
-    sh.style.transform=`translate3d(${((P[0]*.7+7*lift)*u).toFixed(2)}px,${(sy*u).toFixed(2)}px,${(sz*u).toFixed(2)}px) rotateX(6deg) scale(${(.8+.35*lift).toFixed(3)})`;
+    const sh=pkShadow[i]; put(sh,"opacity",(lift*.85).toFixed(3));
+    put(sh,"transform",`translate3d(${((P[0]*.7+7*lift)*u).toFixed(2)}px,${(sy*u).toFixed(2)}px,${(sz*u).toFixed(2)}px) rotateX(6deg) scale(${(.8+.35*lift).toFixed(3)})`);
   });
   // words: each step stays up until the next packet starts to lift
   showPanel(panels[0],1-eo(seg(p,.025,.075)));
@@ -653,7 +690,7 @@ function render(p){
   STEPS.forEach((s,i)=>showPanel(panels[i+1],RM?1:ss(seg(featAmt(i,p),.35,.95))));
 
   showPanel(panels[4],eo(seg(p,END+.008,END+.04)));
-  const co=1-seg(p,0,.03); cue.style.opacity=co.toFixed(3); cue.style.visibility=co>0?"":"hidden";
+  const co=1-seg(p,0,.03); put(cue,"opacity",co.toFixed(3)); put(cue,"visibility",co>0?"":"hidden");
   if(!RM)accents(p);
 }
 function placeStatic(){
@@ -818,25 +855,26 @@ function accents(p){
   }
 }
 
-let target=0, cur=-1, raf=0;
+let target=0, cur=-1, raf=0, tPrev=0;
 function progress(){
   const total=story.offsetHeight-pin.offsetHeight;
   return clamp(-story.getBoundingClientRect().top/Math.max(1,total));
 }
-function tick(){
+function tick(now){
   raf=0; target=progress();
-  cur=(cur<0||Math.abs(target-cur)>.2)?target:cur+(target-cur)*.18;
+  const dt=tPrev?Math.min(50,now-tPrev):16.7; tPrev=now;   // same feel at 60 and 120 frames a second
+  cur=cur<0?target:cur+(target-cur)*(1-Math.exp(-dt/80));
   const done=Math.abs(target-cur)<.0003;
-  if(done)cur=target; else raf=requestAnimationFrame(tick);
+  if(done){cur=target;tPrev=0} else raf=requestAnimationFrame(tick);
   render(cur); idleCheck(); if(done&&!RM)fxSettle();
 }
 const onScroll=()=>{if(!raf)raf=requestAnimationFrame(tick)};
 /* gentle idle sway on the closed box until the first scroll */
 let idleRaf=0;
-function idleLoop(t){idleRaf=0;if(cur>.008||document.hidden){idle=0;idleT0=0;render(cur);return}
+function idleLoop(t){idleRaf=0;if(cur>.036||document.hidden){idle=0;idleT0=0;return}
   if(!idleT0)idleT0=t; const el=t-idleT0; idleAmp=Math.min(1,el/900)*clamp(1-(el-6000)/1400); idle=t;
   if(el>6000&&idleAmp<=0){idle=0;idleDone=true;render(cur);return}
-  render(cur); idleRaf=requestAnimationFrame(idleLoop)}
+  if(!raf)render(cur); idleRaf=requestAnimationFrame(idleLoop)}   // while scrolling, the scroll loop draws
 function idleCheck(){if(!RM&&!idleDone&&cur<=.008&&!idleRaf)idleRaf=requestAnimationFrame(idleLoop)}
 let lastW=innerWidth,lastH=innerHeight;
 function onResize(){ if(Math.abs(innerWidth-lastW)>2||Math.abs(innerHeight-lastH)>120){lastW=innerWidth;lastH=innerHeight;layout();cur=-1;onScroll()} }
@@ -896,6 +934,45 @@ if(!RM&&"IntersectionObserver" in window){
     if(en.intersectionRatio>=.3){if(wlIn.classList.contains("arm"))popIn()}
     else if(!en.isIntersecting){wlIn.classList.remove("in","trip");wlIn.classList.add("arm")}
   }),{threshold:[0,.3]}).observe(wlIn);
+}
+
+/* ---------- pre-order on this page: Stripe's form opens in a sheet; if anything fails, the button goes to Stripe's own page ---------- */
+{
+const API="/.netlify/functions/checkout", po=$("#po"), btn=$("#poBtn"), behind=[$(".hdr"),$("main"),$("footer")];
+let pk="", co=null, open=false, run=0, lib=null;
+const probe=()=>{if(LIVE)fetch(API).then(r=>r.json()).then(d=>{pk=d.on?d.pk:""}).catch(()=>{})};
+if("IntersectionObserver" in window){const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();probe()}},{rootMargin:"150% 0px"});o.observe($("#preorder"))}else probe();
+/* Stripe's script loads only when someone taps Pre-order */
+const loadStripe=()=>lib||(lib=new Promise((ok,no)=>{const e=document.createElement("script");e.src="https://js.stripe.com/endive/stripe.js";e.onload=()=>ok(window.Stripe);e.onerror=()=>{lib=null;no(new Error("stripe.js"))};document.head.appendChild(e)}));
+function shut(){
+  if(!open)return; open=false; run++;
+  if(co){co.destroy();co=null}
+  po.classList.remove("on","ready"); document.documentElement.classList.remove("po-open");
+  behind.forEach(e=>e.removeAttribute("inert")); btn.focus({preventScroll:true});
+}
+const close=()=>{if(history.state&&history.state.po)history.back();else shut()};   // the phone's back button closes it too
+async function show(){
+  if(open)return; open=true; const me=++run, brand=BR[BRAND].name, link=BR[BRAND].pay;
+  po.classList.add("on"); document.documentElement.classList.add("po-open"); behind.forEach(e=>e.setAttribute("inert","")); $("#poX").focus({preventScroll:true});
+  history.pushState({po:1},"");
+  const late=new Promise((_,no)=>setTimeout(()=>no(new Error("slow")),12000));
+  try{
+    const page=await Promise.race([late,(async()=>{
+      const [S,d]=await Promise.all([loadStripe(),fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({brand})}).then(r=>{if(!r.ok)throw new Error("checkout "+r.status);return r.json()})]);
+      if(me!==run)return null;
+      return S(pk).createEmbeddedCheckoutPage({fetchClientSecret:async()=>d.clientSecret});
+    })()]);
+    if(!page)return;
+    if(me!==run){page.destroy();return}
+    co=page; co.mount("#poPay"); po.classList.add("ready");
+  }catch(_){ if(me===run)location.replace(link) }
+}
+btn.addEventListener("click",e=>{if(!pk||e.metaKey||e.ctrlKey||e.shiftKey)return; e.preventDefault(); show()});
+$("#poX").addEventListener("click",close);
+po.addEventListener("click",e=>{if(e.target===po)close()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&open)close()});
+addEventListener("popstate",shut);
+addEventListener("pageshow",e=>{if(e.persisted)shut()});
 }
 
 /* ---------- "Scroll to open": tapping the arrow bubble opens the box and brings out the first pack ---------- */
