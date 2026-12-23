@@ -26,6 +26,7 @@
 <link rel="preload" href="logo/face.png" as="image">
 <link rel="preload" href="logo/q.png" as="image">
 <link rel="preload" href="tex/wrinkle.png" as="image">
+<link rel="preconnect" href="https://js.stripe.com">
 <link rel="preload" href="tex/grain.png" as="image">
 <style>
 @font-face{font-family:"Poppins";src:url(fonts/poppins-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -248,7 +249,7 @@ html.gals .pk .t{font-size:calc(var(--pu)*2.7)}
 /* ---------- Pre-order sheet: Stripe's form on our own page ---------- */
 .po{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55)}
 .po.on{display:flex;animation:poBg .25s ease-out}
-.po-s{width:100%;max-width:560px;height:94vh;height:94dvh;display:flex;flex-direction:column;background:#fff;border-radius:30px 30px 0 0;overflow:hidden;animation:poUp .45s cubic-bezier(.2,.9,.25,1)}
+.po-s{will-change:transform;width:100%;max-width:560px;height:94vh;height:94dvh;display:flex;flex-direction:column;background:#fff;border-radius:30px 30px 0 0;overflow:hidden;animation:poUp .45s cubic-bezier(.2,.9,.25,1)}
 .po-h{flex:none;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 24px;background:var(--page);color:var(--ink);font-size:1.7rem}
 .po-lg{display:flex;align-items:center;color:#fff}
 html.gals .po-lg{color:#E8749C}
@@ -260,13 +261,18 @@ html.gals .po-lg{color:#E8749C}
 .po-w i{width:13px;height:13px;border-radius:50%;background:var(--dot,#0A0A0A);animation:poDot .9s ease-in-out infinite alternate}
 html.gals .po-w{--dot:#C9245A}
 .po-w i:nth-child(2){animation-delay:.18s}.po-w i:nth-child(3){animation-delay:.36s}
-.po.ready .po-w{display:none}
+.po-w{transition:opacity .25s}
+.po.ready .po-w{opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+#poPay{opacity:0;transition:opacity .35s ease-out}
+.po.ready #poPay{opacity:1}
+.po.off{animation:poBg .2s ease-in reverse forwards;pointer-events:none}
+.po.off .po-s{animation:poUp .2s ease-in reverse forwards}
 html.po-open{overflow:hidden}
 @media (min-width:700px){.po{align-items:center;padding:24px}.po-s{height:min(800px,calc(100vh - 48px));border-radius:32px}}
 @keyframes poBg{from{opacity:0}}
 @keyframes poUp{from{transform:translateY(60px);opacity:0}}
 @keyframes poDot{to{transform:translateY(-9px)}}
-@media (prefers-reduced-motion:reduce){.po.on,.po-s,.po-w i{animation:none}}
+@media (prefers-reduced-motion:reduce){.po.on,.po-s,.po-w i,.po.off,.po.off .po-s{animation:none}}
 
 /* ---------- Waitlist ---------- */
 .wl{padding:clamp(72px,9vw,112px) 24px;text-align:center;background:var(--page);scroll-margin-top:var(--hdr);min-height:calc(100vh - var(--hdr) - 110px);min-height:calc(100svh - var(--hdr) - 110px);display:flex;flex-direction:column;justify-content:center}
@@ -939,32 +945,44 @@ if(!RM&&"IntersectionObserver" in window){
 /* ---------- pre-order on this page: Stripe's form opens in a sheet; if anything fails, the button goes to Stripe's own page ---------- */
 {
 const API="/.netlify/functions/checkout", po=$("#po"), btn=$("#poBtn"), behind=[$(".hdr"),$("main"),$("footer")];
-let pk="", co=null, open=false, run=0, lib=null;
-const probe=()=>{if(LIVE)fetch(API).then(r=>r.json()).then(d=>{pk=d.on?d.pk:""}).catch(()=>{})};
+let pk="", co=null, open=false, run=0, lib=null, gone=0;
+const probe=()=>{if(LIVE)fetch(API).then(r=>r.json()).then(d=>{pk=d.on?d.pk:"";if(pk)near()}).catch(()=>{})};
+/* get Stripe's script ready once the pre-order section is on screen, so the form opens quickly */
+const near=()=>{if(!("IntersectionObserver" in window))return;const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();loadStripe().catch(()=>{})}});o.observe(btn)};
+/* the checkout itself starts at the first touch of the button, a moment before the tap finishes */
+let early=null;
+const begin=brand=>fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({brand})}).then(r=>{if(!r.ok)throw new Error("checkout "+r.status);return r.json()});
+const warm=()=>{const brand=BR[BRAND].name;if(!pk||open||(early&&early.brand===brand&&Date.now()-early.t<6e5))return;const e=early={brand,t:Date.now(),d:begin(brand)};e.d.catch(()=>{if(early===e)early=null});loadStripe().catch(()=>{})};
+const take=brand=>{const e=early;early=null;return e&&e.brand===brand&&Date.now()-e.t<6e5?e.d:begin(brand)};
+btn.addEventListener("pointerdown",warm,{passive:true});
 if("IntersectionObserver" in window){const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();probe()}},{rootMargin:"150% 0px"});o.observe($("#preorder"))}else probe();
-/* Stripe's script loads only when someone taps Pre-order */
 const loadStripe=()=>lib||(lib=new Promise((ok,no)=>{const e=document.createElement("script");e.src="https://js.stripe.com/endive/stripe.js";e.onload=()=>ok(window.Stripe);e.onerror=()=>{lib=null;no(new Error("stripe.js"))};document.head.appendChild(e)}));
 function shut(){
   if(!open)return; open=false; run++;
-  if(co){co.destroy();co=null}
-  po.classList.remove("on","ready"); document.documentElement.classList.remove("po-open");
+  const old=co; co=null; clearTimeout(gone);
+  const end=()=>{if(old)old.destroy();if(!open)po.classList.remove("on","ready","off")};
+  if(RM)end();else{po.classList.add("off");gone=setTimeout(end,200)}
+  document.documentElement.classList.remove("po-open");
   behind.forEach(e=>e.removeAttribute("inert")); btn.focus({preventScroll:true});
 }
 const close=()=>{if(history.state&&history.state.po)history.back();else shut()};   // the phone's back button closes it too
 async function show(){
-  if(open)return; open=true; const me=++run, brand=BR[BRAND].name, link=BR[BRAND].pay;
-  po.classList.add("on"); document.documentElement.classList.add("po-open"); behind.forEach(e=>e.setAttribute("inert","")); $("#poX").focus({preventScroll:true});
+  if(open||po.classList.contains("off"))return; open=true; const me=++run, brand=BR[BRAND].name, link=BR[BRAND].pay;
+  po.querySelector(".po-b").scrollTop=0; po.classList.add("on"); document.documentElement.classList.add("po-open"); behind.forEach(e=>e.setAttribute("inert","")); $("#poX").focus({preventScroll:true});
   history.pushState({po:1},"");
+  const slid=new Promise(res=>setTimeout(res,RM?0:460));   // the panel finishes sliding in before the heavy form is added
   const late=new Promise((_,no)=>setTimeout(()=>no(new Error("slow")),12000));
   try{
     const page=await Promise.race([late,(async()=>{
-      const [S,d]=await Promise.all([loadStripe(),fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({brand})}).then(r=>{if(!r.ok)throw new Error("checkout "+r.status);return r.json()})]);
+      const [S,d]=await Promise.all([loadStripe(),take(brand),slid]);
       if(me!==run)return null;
       return S(pk).createEmbeddedCheckoutPage({fetchClientSecret:async()=>d.clientSecret});
     })()]);
     if(!page)return;
     if(me!==run){page.destroy();return}
-    co=page; co.mount("#poPay"); po.classList.add("ready");
+    co=page; co.mount("#poPay");
+    const f=$("#poPay iframe"), shown=()=>{if(me===run)po.classList.add("ready")};
+    if(f)f.addEventListener("load",()=>requestAnimationFrame(shown),{once:true}); setTimeout(shown,f?1500:0);
   }catch(_){ if(me===run)location.replace(link) }
 }
 btn.addEventListener("click",e=>{if(!pk||e.metaKey||e.ctrlKey||e.shiftKey)return; e.preventDefault(); show()});
