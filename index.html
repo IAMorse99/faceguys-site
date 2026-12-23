@@ -265,12 +265,14 @@ html.gals .po-w{--dot:#C9245A}
 .po.ready .po-w{opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
 #poPay{opacity:0;transition:opacity .35s ease-out}
 .po.ready #poPay{opacity:1}
-.po.off{animation:poBg .2s ease-in reverse forwards;pointer-events:none}
-.po.off .po-s{animation:poUp .2s ease-in reverse forwards}
+.po.off{animation:poOut .26s ease-in forwards;pointer-events:none}
+.po.off .po-s{animation:poDn .26s cubic-bezier(.5,0,.9,.6) forwards}
+@keyframes poOut{to{background-color:rgba(0,0,0,0)}}
+@keyframes poDn{to{transform:translateY(100vh)}}
 html.po-open{overflow:hidden}
 @media (min-width:700px){.po{align-items:center;padding:24px}.po-s{height:min(800px,calc(100vh - 48px));border-radius:32px}}
-@keyframes poBg{from{opacity:0}}
-@keyframes poUp{from{transform:translateY(60px);opacity:0}}
+@keyframes poBg{from{background-color:rgba(0,0,0,0)}}
+@keyframes poUp{from{transform:translateY(100vh)}}
 @keyframes poDot{to{transform:translateY(-9px)}}
 @media (prefers-reduced-motion:reduce){.po.on,.po-s,.po-w i,.po.off,.po.off .po-s{animation:none}}
 
@@ -961,7 +963,7 @@ function shut(){
   if(!open)return; open=false; run++;
   const old=co; co=null; clearTimeout(gone);
   const end=()=>{if(old)old.destroy();if(!open)po.classList.remove("on","ready","off")};
-  if(RM)end();else{po.classList.add("off");gone=setTimeout(end,200)}
+  if(RM)end();else{po.classList.add("off");gone=setTimeout(end,250)}
   document.documentElement.classList.remove("po-open");
   behind.forEach(e=>e.removeAttribute("inert")); btn.focus({preventScroll:true});
 }
